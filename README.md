@@ -38,7 +38,13 @@ From a friend's project "Hualien Events & Reminders", rebuilt in this app's styl
 - Browse events by township (地區) and type (類型); events whose end date has passed are hidden automatically; dated events come first, regular programs (樂齡學習中心) last.
 - **提醒我** saves an event on this phone (我的提醒 tab). Saved events that start or end within 3 days show in a banner on the page and as a 🔔 notice on the home screen. It is a saved list, not a phone notification.
 - **地圖** opens the venue in Google Maps.
-- To update events, edit `HL_EVENTS` in `events-data.js` (id, area, start, end, zh / en) and `EVENTS_UPDATED`.
+- **The list updates itself every morning (06:00 Taiwan time).** The GitHub Action `.github/workflows/update-events.yml` runs `scripts/update-events.mjs`, which reads:
+  - 花蓮旅遊網 hualien.travel (Hualien County Government tourism site) — this year's and next year's events;
+  - 文化部 open data (cloud.culture.tw) — shows, exhibitions and festivals held in Hualien County;
+  - `data/curated-events.json` — the bilingual list copied from hualieneventslist.netlify.app (adds English names and extra events).
+  Duplicates are merged, past events dropped, and `events.json` is committed only when something changed. The page loads the newest `events.json`; `events-data.js` is the built-in copy used when it can't be reached (`node scripts/build-fallback.mjs` refreshes it).
+- Run it by hand: GitHub → **Actions** → **Update Hualien events** → **Run workflow**. Locally: `node scripts/update-events.mjs`.
+- Add or fix an event by hand in `data/curated-events.json`. GitHub pauses scheduled runs after 60 days without commits to the repo; press **Run workflow** (or push anything) to restart it.
 
 ### Daily-life pages (`daily.js`) and account database
 

@@ -1,0 +1,50 @@
+# Every morning, refresh the Hualien events list (樂 → 花蓮活動) from the
+# Hualien County tourism site and the Ministry of Culture's open data.
+# Commits events.json only when the list changed. Run it by hand from the
+# Actions tab with "Run workflow".
+name: Update Hualien events
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # 06:00 Taiwan time
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/update-events.mjs
+      - data/curated-events.json
+      - .github/workflows/update-events.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-events
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Fetch the latest events
+        run: node scripts/update-events.mjs
+
+      - name: Save the list if it changed
+        run: |
+          if git diff --quiet -- events.json; then
+            echo "Events unchanged."
+            exit 0
+          fi
+          node scripts/build-fallback.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.json events-data.js
+          git commit -m "Update Hualien events (automatic)"
+          git push

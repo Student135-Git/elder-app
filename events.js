@@ -6,8 +6,35 @@
    ones you care about. Reminders are a saved list on this phone:
    the ones starting or ending within 3 days show at the top of
    this page and as a notice on the home screen.
-   Data is in events-data.js.
+   The list is updated every morning from the Hualien County tourism
+   site (hualien.travel) and the Ministry of Culture's open data by
+   scripts/update-events.mjs (GitHub Actions) and saved as events.json.
+   The page loads that file; events-data.js is the built-in copy used
+   when it can't be reached.
    ========================================================= */
+
+// Newest list: straight from the repository (updated within minutes of the
+// daily run), then the copy on this site, then the built-in list.
+const EVENT_FEEDS = ['https://raw.githubusercontent.com/Student135-Git/elder-app/main/events.json', 'events.json'];
+let evLoaded = false;
+
+async function loadEvents() {
+  for (const url of EVENT_FEEDS) {
+    try {
+      const r = await fetch(url, { cache: 'no-cache' });
+      if (!r.ok) continue;
+      const d = await r.json();
+      const list = Array.isArray(d.events) ? d.events.filter((e) => e && e.id && e.zh && e.en && e.zh.title) : [];
+      if (!list.length) continue;
+      HL_EVENTS = list;
+      EVENTS_UPDATED = d.updated || EVENTS_UPDATED;
+      evLoaded = true;
+      if (currentView() === 'fun-events') evRefresh(false);
+      else if (currentView() === '') renderView(); // the home notice may change
+      return;
+    } catch { /* try the next one */ }
+  }
+}
 
 let evTab = 'all';
 let evArea = '';
@@ -22,13 +49,14 @@ function evStatus(e) {
   if (!e.start) return null;
   const t = evToday(), a = evDay(e.start), b = evDay(e.end || e.start);
   if (b < t) return { k: 'ended' };
-  if (a <= t) { const n = Math.round((b - t) / DAY_MS); return { k: 'on', n, soon: n <= 3 }; }
+  if (a <= t) { const n = Math.round((b - t) / DAY_MS); return { k: 'on', n, soon: n <= 3, oneDay: e.start === (e.end || e.start) }; }
   const n = Math.round((a - t) / DAY_MS);
   return { k: 'up', n, soon: n <= 3 };
 }
 const evLive = (e) => { const s = evStatus(e); return !(s && s.k === 'ended'); };
 
 function evStatusText(s) {
+  if (s.k === 'on' && s.oneDay) return ['今天', 'Today'];
   if (s.k === 'on') {
     return s.n === 0 ? ['進行中・今天結束', 'On now · ends today'] : [`進行中・${s.n} 天後結束`, `On now · ends in ${s.n} day${s.n > 1 ? 's' : ''}`];
   }
@@ -67,17 +95,19 @@ function evCard(e, i, rem) {
         ${st ? `<span class="ev-status${s.soon ? ' soon' : ''}">${st[0]}</span>` : '<span class="ev-status">定期課程</span>'}
       </div>
       <h3>${e.zh.title}</h3>
-      <p class="en" lang="en">${e.en.title}${st ? ` · ${st[1]}` : ' · Regular program'}</p>
+      <p class="en" lang="en">${e.en.title && e.en.title !== e.zh.title ? `${e.en.title} · ` : ''}${st ? st[1] : 'Regular program'}</p>
       <ul class="jfacts">
         <li><span aria-hidden="true">📅</span><span>${e.zh.when}<span class="en ev-sub" lang="en">${e.en.when}</span></span></li>
-        <li><span aria-hidden="true">📍</span><span>${e.area}・${e.zh.place}<span class="en ev-sub" lang="en">${e.en.place}</span></span></li>
+        <li><span aria-hidden="true">📍</span><span>${e.area ? `${e.area}・` : ''}${e.zh.place}<span class="en ev-sub" lang="en">${e.en.place}</span></span></li>
+        ${e.organizer ? `<li><span aria-hidden="true">🏛️</span><span>${dEsc(e.organizer)}</span></li>` : ''}
       </ul>
       <div class="ev-actions">
         <button type="button" class="ev-btn${on ? ' on' : ''}" data-evrem="${e.id}" aria-pressed="${on}">
           <span class="ev-btn-icon" aria-hidden="true">${on ? '✓' : '⏰'}</span>${on ? B('已設定提醒', 'Reminder on · tap to remove') : B('提醒我', 'Remind me')}
         </button>
-        <a class="ev-map" href="${maps('花蓮縣' + e.area + ' ' + e.zh.place)}" target="_blank" rel="noopener" aria-label="在地圖上看 ${e.zh.place} Map">🗺️ ${B('地圖', 'Map')}</a>
+        <a class="ev-map" href="${maps('花蓮縣' + (e.area || '') + ' ' + e.zh.place)}" target="_blank" rel="noopener" aria-label="在地圖上看 ${e.zh.place} Map">🗺️ ${B('地圖', 'Map')}</a>
       </div>
+      ${e.url ? `<a class="ev-src" href="${dEsc(e.url)}" target="_blank" rel="noopener">🔗 ${B('活動網站（主辦單位）', 'Event website (organizer)')} ↗</a>` : ''}
     </article>`;
 }
 
@@ -87,7 +117,11 @@ function evListHTML() {
   const list = HL_EVENTS
     .filter((e) => evLive(e) && (!evArea || e.area === evArea) && (!evKind || e.zh.kind === evKind) && (evTab !== 'rem' || rem[e.id]))
     // dated events first (soonest start, ongoing counted as today), regular programs last
-    .sort((x, y) => (x.start ? Math.max(evDay(x.start), t) : Infinity) - (y.start ? Math.max(evDay(y.start), t) : Infinity));
+    .sort((x, y) => {
+      const k = (e) => (e.start ? Math.max(evDay(e.start), t) : Infinity);
+      const end = (e) => (e.end ? evDay(e.end).getTime() : Infinity);
+      return (k(x) - k(y)) || (end(x) - end(y)); // then the one ending soonest
+    });
   if (!list.length) {
     return `<p class="ev-empty">${evTab === 'rem'
       ? B('還沒有提醒。在活動上按「提醒我」。', 'No reminders yet. Tap “Remind me” on an event.')
@@ -139,7 +173,7 @@ function renderEvents() {
           </select></div>
       </div>
       <div class="evs" id="ev-list">${evListHTML()}</div>
-      <p class="note ev-note">出發前請先向主辦單位確認活動資訊。更新日期：${EVENTS_UPDATED}<br><span lang="en">Please confirm details with the organizer before you go. Updated ${EVENTS_UPDATED}.</span></p>
+      <p class="note ev-note">資料每天早上自動從花蓮旅遊網（花蓮縣政府）和文化部開放資料更新。最後更新：${EVENTS_UPDATED}。出發前請先向主辦單位確認。<br><span lang="en">Updated automatically every morning from hualien.travel (Hualien County Government) and Ministry of Culture open data. Last change: ${EVENTS_UPDATED}. Please confirm with the organizer before you go.</span></p>
     </div>`;
   titleEl.focus({ preventScroll: true });
 }
@@ -176,3 +210,5 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'ev-area') { evArea = e.target.value; evRefresh(true); }
   if (e.target.id === 'ev-kind') { evKind = e.target.value; evRefresh(true); }
 });
+
+window.addEventListener('load', () => { loadEvents(); });

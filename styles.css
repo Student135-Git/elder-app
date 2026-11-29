@@ -1155,3 +1155,6 @@ main { overflow-x: clip; }
 .rules li { font-size: 1rem; overflow-wrap: anywhere; }
 .book-day { margin: 0; padding: .6rem .8rem; border-radius: .9rem; background: color-mix(in srgb, var(--vb) 10%, var(--surface)); font-size: 1.25rem; font-weight: 700; }
 .book-day .bi { display: inline; } .book-day .bi > .en { display: block; font-size: .85rem; }
+.ev-src { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; margin-top: .2rem; border-radius: 1rem; border: 2px dashed var(--line-strong); color: var(--c-ink); font-weight: 700; text-decoration: none; text-align: center; }
+.ev-src .bi { display: inline; } .ev-src .bi > .en { display: inline; margin-left: .3rem; }
+.ev-src:hover { border-color: var(--c); }
