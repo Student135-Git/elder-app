@@ -4,134 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-11-29";
+let EVENTS_UPDATED = "2026-11-30";
 let HL_EVENTS = [
- {
-  "id": "ht-92",
-  "source": "花蓮旅遊網",
-  "area": "花蓮市",
-  "start": "2026-05-23",
-  "end": "2026-11-29",
-  "url": "https://hualien.travel/zh-tw/event/92",
-  "organizer": "",
-  "zh": {
-   "kind": "展覽",
-   "title": "《花創角色嗨農場》開園啦！",
-   "when": "2026/5/23 – 11/29（週二至週日 10:00-18:00，週一公休）",
-   "place": "花蓮文化創意園區第七棟"
-  },
-  "en": {
-   "kind": "Exhibition",
-   "title": "Character Fun Farm",
-   "when": "May 23 – Nov 29, 2026",
-   "place": "Hualien Cultural & Creative Industries Park, Building 7"
-  }
- },
- {
-  "id": "community-yuli-193-market-2026-11-29",
-  "source": "curated",
-  "area": "玉里鎮",
-  "start": "2026-11-29",
-  "end": "2026-11-29",
-  "url": "https://hualiennow.tw/event/community-yuli-193-market-2026-11-29",
-  "organizer": "",
-  "zh": {
-   "kind": "市集",
-   "place": "193部落農民市集",
-   "title": "193部落農民市集",
-   "when": "2026/11/29 09:00–16:00"
-  },
-  "en": {
-   "kind": "Market",
-   "place": "193 Tribe Farmers' Market",
-   "title": "193 Tribe Farmers' Market",
-   "when": "Nov 29, 2026, 9:00 AM – 4:00 PM"
-  }
- },
- {
-  "id": "ht-988",
-  "source": "花蓮旅遊網",
-  "area": "花蓮市",
-  "start": "2026-10-31",
-  "end": "2026-11-29",
-  "url": "https://hualien.travel/zh-tw/event/988",
-  "organizer": "花蓮縣政府",
-  "zh": {
-   "kind": "節慶",
-   "title": "2026 花蓮國際石雕藝術季",
-   "when": "2026/10/31 – 11/29",
-   "place": "你來廣場"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "2026 Hualien International Stone Sculpture Festival",
-   "when": "Oct 31 – Nov 29, 2026",
-   "place": "Nilai Plaza, Hualien Cultural Affairs Bureau park"
-  }
- },
- {
-  "id": "north-23-5-art-restoration-exhibit-2026",
-  "source": "curated",
-  "area": "花蓮市",
-  "start": "2026-11-14",
-  "end": "2026-11-29",
-  "url": "https://hualiennow.tw/event/north-23-5-art-restoration-exhibit-2026",
-  "organizer": "",
-  "zh": {
-   "kind": "展覽",
-   "place": "花蓮美術館二樓I廳",
-   "title": "北緯 23.5°的藝術交會~大師、流水線與花蓮人的修復因緣展",
-   "when": "2026/11/14 – 11/29"
-  },
-  "en": {
-   "kind": "Exhibition",
-   "place": "Hualien Art Museum, 2F Hall I",
-   "title": "Art at 23.5°N: Masters, the Assembly Line and Hualien's Restoration Stories",
-   "when": "Nov 14 – Nov 29, 2026"
-  }
- },
- {
-  "id": "hualien-choir-the-journey-2026",
-  "source": "curated",
-  "area": "壽豐鄉",
-  "start": "2026-11-29",
-  "end": "2026-11-29",
-  "url": "https://hualiennow.tw/event/hualien-choir-the-journey-2026",
-  "organizer": "",
-  "zh": {
-   "kind": "音樂",
-   "place": "國立東華大學藝術學院音樂廳",
-   "title": "花蓮合唱團《旅 The Journey》",
-   "when": "2026/11/29 14:30"
-  },
-  "en": {
-   "kind": "Music",
-   "place": "NDHU College of Arts Concert Hall",
-   "title": "Hualien Choir: The Journey",
-   "when": "Nov 29, 2026, 2:30 PM"
-  }
- },
- {
-  "id": "community-niang-market-2026-11-29",
-  "source": "curated",
-  "area": "花蓮市",
-  "start": "2026-11-29",
-  "end": "2026-11-29",
-  "url": "https://hualiennow.tw/event/community-niang-market-2026-11-29",
-  "organizer": "",
-  "zh": {
-   "kind": "市集",
-   "place": "花蓮文化創意產業園區・第7棟簷廊",
-   "title": "釀市集",
-   "when": "2026/11/29 11:00–17:00"
-  },
-  "en": {
-   "kind": "Market",
-   "place": "Hualien Cultural & Creative Industries Park, Building 7 arcade",
-   "title": "Niang Market",
-   "when": "Nov 29, 2026, 11:00 AM – 5:00 PM"
-  }
- },
  {
   "id": "ht-168",
   "source": "花蓮旅遊網",
@@ -319,6 +193,27 @@ let HL_EVENTS = [
    "title": "The Poetics of Stone: Underground, Surface and Echo",
    "when": "Oct 31, 2026 – Jan 24, 2027",
    "place": "Hualien Art Museum, Halls A, B & D"
+  }
+ },
+ {
+  "id": "moc-6aeaf13f26b3245efc753785",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-10-31",
+  "end": "2027-01-24",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "展覽",
+   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
+   "when": "2026/10/31 – 2027/1/24",
+   "place": "花蓮縣石雕博物館(第二企劃室)"
+  },
+  "en": {
+   "kind": "Exhibition",
+   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
+   "when": "Oct 31, 2026 – Jan 24, 2027",
+   "place": "Hualien City, Hualien"
   }
  },
  {
