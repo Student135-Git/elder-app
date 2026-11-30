@@ -1241,3 +1241,11 @@ main { overflow-x: clip; }
 .terms-sec.warn .terms-flag { color: var(--danger-ink, #B3261E); }
 .terms-sec.caution { border: 2px solid #C9A227; background: color-mix(in srgb, #F6E3A6 35%, var(--surface)); }
 .terms-sec.caution .terms-flag { color: #6B4E00; }
+
+/* Shop tabs: two columns on phones so the products show sooner (6 tabs). */
+@media (max-width: 560px) {
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tab { min-width: 0; padding: 0 10px; gap: 6px; font-size: 1.05rem; white-space: nowrap; overflow: hidden; }
+  .tab .en { font-size: .78rem; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 420px) { .tabs .tab .en { display: none; } .tab { justify-content: center; font-size: 1.12rem; } }
