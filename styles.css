@@ -1158,3 +1158,23 @@ main { overflow-x: clip; }
 .ev-src { display: flex; align-items: center; justify-content: center; gap: .4rem; min-height: 3rem; margin-top: .2rem; border-radius: 1rem; border: 2px dashed var(--line-strong); color: var(--c-ink); font-weight: 700; text-decoration: none; text-align: center; }
 .ev-src .bi { display: inline; } .ev-src .bi > .en { display: inline; margin-left: .3rem; }
 .ev-src:hover { border-color: var(--c); }
+
+/* 行 → 預約交通 (ride.js) */
+.ride-types { display: grid; gap: 8px; }
+.opt.ride-type { display: flex; align-items: center; gap: .8rem; text-align: left; padding: .7rem 1rem; min-height: 4.2rem; }
+.ride-ic { font-size: 1.8rem; line-height: 1; flex: none; }
+.opt.ride-type .bi > span:first-child { font-size: 1.15rem; font-weight: 700; }
+.ride-when { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.ride-when > div { display: grid; gap: .35rem; min-width: 0; }
+.ride-h { margin: 10px 6px 0; font-size: 1.25rem; }
+.ride-h .bi { display: inline; } .ride-h .en { display: inline; margin-left: .4rem; font-size: .95rem; color: var(--muted); font-weight: 600; }
+.ride-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem; }
+.ride-st { font-size: .95rem; font-weight: 700; padding: .2rem .7rem; border-radius: 999px; background: color-mix(in srgb, #C2410C 14%, var(--surface)); color: #9A3412; }
+.ride-st.ok { background: #E6F4EA; color: #137333; }
+.ride-st.off { background: #FCE8E6; color: var(--danger-ink, #B3261E); }
+.ride-st .en { font-weight: 600; }
+.ride-sub { display: block; font-size: 1rem; font-weight: 500; }
+.ride.soon { border: 2px solid var(--c); }
+.ride.off { opacity: .75; }
+.ride.off .dbig { text-decoration: line-through; }
+.ride-num { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }

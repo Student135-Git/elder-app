@@ -25,6 +25,7 @@ const CATEGORIES = [
   {
     id: 'transport', char: '行', icon: '🚗', zh: '交通', en: 'Transportation',
     items: [
+      { icon: '🚖', zh: '預約交通', en: 'Book a ride', href: '#go-ride' },
       { icon: '🚕', zh: '附近計程車', en: 'Taxis nearby', href: maps('計程車') },
       { icon: '🚌', zh: '附近公車站', en: 'Nearby bus stops', href: maps('公車站') },
       { icon: '🏠', zh: '帶我回家', en: 'Take me home', href: '#go-home' },
