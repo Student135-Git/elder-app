@@ -1178,3 +1178,19 @@ main { overflow-x: clip; }
 .ride.off { opacity: .75; }
 .ride.off .dbig { text-decoration: line-through; }
 .ride-num { white-space: nowrap; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 樂 → 每日智慧語 (wisdom.js) */
+.wise-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.wise-day { font-size: 1rem; font-weight: 700; color: var(--c-ink); }
+.wise-day .bi { display: inline; } .wise-day .en { display: inline; margin-left: .3rem; }
+.wise-q { font-size: 1.55rem; font-weight: 700; line-height: 1.55; color: var(--ink); }
+.wise-qe { font-size: 1.05rem; font-style: italic; }
+.wise-box { display: grid; gap: .25rem; padding: .8rem 1rem; border-radius: 1rem; background: color-mix(in srgb, var(--c) 9%, var(--surface)); border-left: 4px solid var(--c); }
+.wise-box.think { background: color-mix(in srgb, #F6E3A6 45%, var(--surface)); border-left-color: #C9A227; }
+.wise-h { font-weight: 700; color: var(--c-ink); }
+.wise-src { font-size: .95rem; color: var(--muted); }
+.dbtn.ghost.wise-on { border-color: #C2185B; color: #C2185B; }
+.wise-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; gap: .3rem; }
+.wise-row:active { transform: scale(.98); }
+.wise-row-q { font-size: 1.15rem; font-weight: 700; line-height: 1.5; }
+.wise-heart { color: #C2185B; }

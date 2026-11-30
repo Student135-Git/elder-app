@@ -44,6 +44,7 @@ const CATEGORIES = [
     id: 'fun', char: '樂', icon: '🎵', zh: '娛樂', en: 'Entertainment',
     items: [
       { icon: '🎪', zh: '花蓮活動', en: 'Hualien events', href: '#fun-events' },
+      { icon: '🪷', zh: '每日智慧語', en: 'Daily wise words', href: '#fun-wise' },
       { icon: '🌿', zh: '健康運動', en: 'Healthy exercise', href: '#fun-exercise' },
       { icon: '💃', zh: '有氧舞蹈', en: 'Aerobic dance', href: '#fun-dance' },
       { icon: '🎵', zh: '聽音樂', en: 'Music', href: '#fun-music' },
