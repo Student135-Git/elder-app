@@ -6,10 +6,14 @@
    KindWorld's Supabase database. Leave them empty and every
    post stays on this phone only (the old behaviour).
    ⚠ Use the *anon* (public) key — never the service_role key.
+   For now this is OUR Supabase project with KindWorld's tables
+   (database/kindworld-tables.sql), used by the KindWorld copy that
+   runs on localhost:3000. Swap in the teacher's real KindWorld
+   URL + public key when we get them.
    ========================================================= */
 const KINDWORLD = {
-  url: '',      // e.g. 'https://abcdefgh.supabase.co'
-  anonKey: '',  // Supabase → Project Settings → API → anon public
+  url: 'https://yafzasdmoaztmcgrkyid.supabase.co',
+  anonKey: 'sb_publishable_Tzy5hhChBLjdCW9RKrmckg_7OO3GyLi', // public (publishable) key
 };
 
 /* Account database (account name + password), on your own Supabase project.
