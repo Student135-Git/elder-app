@@ -6,6 +6,8 @@
    English): short sentences, one idea in each sentence, active
    voice, simple words, and WARNING / CAUTION for safety items.
    The Chinese text uses the same plain style.
+   The page shows the Traditional Chinese text only; the English
+   text stays here as the STE source for each term.
    To change a term: edit TERMS below and change TERMS_DATE.
    ========================================================= */
 
@@ -50,7 +52,7 @@ const TERMS = [
   ['🌐', '會送到其他服務的資料', 'Data that goes to other services', [
     ['帳號：名稱和加密後的密碼送到 Supabase。', 'Account: your name and the coded password go to Supabase.'],
     ['地圖：您打的地址會送到 Google 地圖，才能顯示位置。', 'Maps: the address that you type goes to Google Maps. This shows the location on the map.'],
-    ['訊息：您按 LINE、WhatsApp 或 Email 時，App 會打開那個 App。訊息由您自己按「傳送」。', 'Messages: when you push LINE, WhatsApp or Email, the app opens that app. You push Send yourself.'],
+    ['訊息：您按 LINE、WhatsApp 或電子郵件時，App 會打開那個 App。訊息由您自己按「傳送」。', 'Messages: when you push LINE, WhatsApp or Email, the app opens that app. You push Send yourself.'],
     ['電話：您按「撥打」時，手機會打電話。', 'Calls: when you push Call, your phone makes the call.'],
     ['這些服務有它們自己的條款和隱私規定。', 'These services have their own terms and privacy rules.'],
   ]],
@@ -83,24 +85,27 @@ const TERMS = [
     ['改了以後繼續使用 App，就表示您同意新的條款。', 'If you use the app after a change, you agree to the new terms.'],
   ]],
   ['✉️', '聯絡我們', 'Speak to us', [
-    ['有問題、要刪除帳號或發現錯誤，請到 GitHub 的「Issues」頁面留言。', 'Write to us on the GitHub Issues page. Use it for questions, errors or to delete your account.'],
+    ['有問題、要刪除帳號或發現錯誤，請到 GitHub 的問題回報頁面留言。', 'Write to us on the GitHub Issues page. Use it for questions, errors or to delete your account.'],
   ]],
 ];
 
 function renderTerms() {
   setHeader('使用條款', true, 'terms', 'shop');
   app.className = '';
-  app.innerHTML = `${pageHead('📜', '使用條款', 'Terms and conditions')}
-    <div class="dwrap terms">
-      <p class="dlead">生效日期 <span class="en" lang="en">Date</span>：${TERMS_DATE}</p>
-      <p class="note-box">請慢慢讀。每一條都很短。<br><span lang="en">Read these terms carefully. Each item is short.</span></p>
-      ${TERMS.map(([icon, zh, en, items, kind], i) => `
+  app.innerHTML = `<header class="page-head">
+      <span class="head-mark" aria-hidden="true">📜</span>
+      <div aria-hidden="true"><p class="head-zh">使用條款</p></div>
+    </header>
+    <div class="dwrap terms" lang="zh-Hant-TW">
+      <p class="dlead">生效日期：${TERMS_DATE}</p>
+      <p class="note-box">請慢慢讀。每一條都很短。</p>
+      ${TERMS.map(([icon, zh, , items, kind], i) => `
         <section class="dcard terms-sec${kind ? ' ' + kind : ''}" id="terms-${i + 1}">
-          ${kind ? `<p class="terms-flag">${kind === 'warn' ? '⚠️ 警告 WARNING' : '⚠️ 注意 CAUTION'}</p>` : ''}
-          <h2 class="terms-h"><span class="terms-n">${i + 1}</span><span aria-hidden="true">${icon}</span> ${zh}<span class="en" lang="en">${en}</span></h2>
-          <ol class="terms-list">${items.map(([z, e]) => `<li><span>${z}</span><span class="en" lang="en">${e}</span></li>`).join('')}</ol>
-          ${i === TERMS.length - 1 ? `<a class="dbtn ghost" href="https://github.com/Student135-Git/elder-app/issues" target="_blank" rel="noopener">💬 ${bi('GitHub Issues 頁面', 'GitHub Issues page')} ↗</a>` : ''}
+          ${kind ? `<p class="terms-flag">${kind === 'warn' ? '⚠️ 警告' : '⚠️ 注意'}</p>` : ''}
+          <h2 class="terms-h"><span class="terms-n">${i + 1}</span><span aria-hidden="true">${icon}</span> ${zh}</h2>
+          <ol class="terms-list">${items.map(([z]) => `<li>${z}</li>`).join('')}</ol>
+          ${i === TERMS.length - 1 ? `<a class="dbtn ghost" href="https://github.com/Student135-Git/elder-app/issues" target="_blank" rel="noopener">💬 GitHub 問題回報頁面 ↗</a>` : ''}
         </section>`).join('')}
-      <a class="dbtn" href="#">${bi('回首頁', 'Back to home')}</a>
+      <a class="dbtn" href="#">回首頁</a>
     </div>`;
 }
