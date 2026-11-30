@@ -284,7 +284,8 @@ function renderHome() {
       <span class="sos-icon" aria-hidden="true">🚑</span>
       <span class="sos-num">119</span>
       <span class="sos-text"><span>緊急求救</span><span class="en" lang="en">Emergency call</span></span>
-    </a>`;
+    </a>
+    <p class="home-foot"><a href="#terms">📜 使用條款 <span lang="en">Terms</span></a></p>`;
 }
 
 /* ===== Category pages (藥 食 行 育 樂 住) ===== */
@@ -583,6 +584,7 @@ function renderView() {
   else if (view === 'fun-exercise') renderVideoPage('exercise');
   else if (view === 'fun-dance') renderVideoPage('dance');
   else if (view === 'fun-events') renderEvents();
+  else if (view === 'terms') renderTerms();
   else if (DAILY_PAGES[view]) DAILY_PAGES[view]();
   else if (view === 'give') renderGive();
   else if (view === 'give-new') renderGiveNew();

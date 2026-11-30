@@ -1225,3 +1225,19 @@ main { overflow-x: clip; }
 .wn-more summary { cursor: pointer; font-weight: 700; padding: .5rem 0; min-height: 2.8rem; }
 .wn-more summary .bi { display: inline; } .wn-more summary .en { display: inline; margin-left: .3rem; }
 .wn-more .opt { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; font-size: 1.15rem; }
+
+/* 使用條款 (terms.js) */
+.home-foot { margin: 14px 0 4px; text-align: center; }
+.home-foot a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.8rem; padding: .3rem 1rem; border-radius: 999px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.home-foot a span { font-size: .9em; }
+.terms-h { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; font-size: 1.25rem; }
+.terms-h .en { flex-basis: 100%; font-size: 1rem; font-weight: 600; color: var(--muted); }
+.terms-n { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--c); color: #fff; font-size: 1rem; }
+.terms-list { margin: 0; padding-left: 1.4rem; display: grid; gap: .7rem; }
+.terms-list li { display: grid; gap: .15rem; font-size: 1.1rem; line-height: 1.55; }
+.terms-list li .en { font-size: 1rem; }
+.terms-flag { font-weight: 800; letter-spacing: .02em; }
+.terms-sec.warn { border: 2px solid var(--danger); background: color-mix(in srgb, var(--danger) 7%, var(--surface)); }
+.terms-sec.warn .terms-flag { color: var(--danger-ink, #B3261E); }
+.terms-sec.caution { border: 2px solid #C9A227; background: color-mix(in srgb, #F6E3A6 35%, var(--surface)); }
+.terms-sec.caution .terms-flag { color: #6B4E00; }

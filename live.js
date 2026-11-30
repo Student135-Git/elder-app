@@ -321,7 +321,7 @@ function showConsent() {
       </ul>
       <button type="button" class="btn-primary" data-consent="all">${B('允許（包含位置）', 'Allow, including location')}</button>
       <button type="button" class="btn-ghost" data-consent="data">${B('只儲存資料，不用位置', 'Save data only, no location')}</button>
-      <p class="vnote">${B('不會分享給其他網站。可以在「居家」裡的「資料和位置設定」改。', 'Nothing is shared with other sites. Change it later in Live / Reside → Data and location settings.')}</p>
+      <p class="vnote">${B('帳號存在我們的資料庫，其他資料只在這支手機上。可以在「居家」裡的「資料和位置設定」改。', 'Your account is kept in our database; other data stays on this phone. Change it later in Live / Reside → Data and location settings.')} <a href="#terms" data-consent-terms>${B('使用條款', 'Terms')}</a></p>
     </section>`;
   document.body.appendChild(el);
   document.body.classList.add('sheet-open');
@@ -458,3 +458,10 @@ document.addEventListener('input', (e) => {
 
 // First visit: ask once (after the rest of the app has loaded).
 window.addEventListener('load', () => setTimeout(() => { if (!getConsent().asked) showConsent(); }, 600));
+
+// Reading the terms from the consent box: hide the box for now (it asks again next time the app opens).
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('[data-consent-terms]')) return;
+  document.querySelector('.consent-back')?.remove();
+  document.body.classList.remove('sheet-open');
+});

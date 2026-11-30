@@ -483,6 +483,7 @@ function renderSignIn(role = 'vol') {
         <label class="flabel gap" for="v-pw">${T('密碼（至少 4 個字）', 'Password (at least 4 characters)')}</label>
         <input class="in" id="v-pw" type="password" autocomplete="${vMode === 'signin' ? 'current-password' : 'new-password'}" maxlength="40">
         <p class="ferr" id="v-err" role="alert" hidden></p>
+        ${vMode === 'signup' ? `<p class="vnote">${T('建立帳號，就表示您同意', 'By making an account you agree to the')} <a href="#terms">${T('使用條款', 'Terms')}</a>。</p>` : ''}
         <button type="button" class="btn-primary gap" data-v="auth">${vMode === 'signin' ? T('登入', 'Sign in') : T('建立帳號', 'Create account')}</button>
         <p class="vnote">${accounts.on
           ? T('帳號存在資料庫，密碼會加密保存，沒有人看得到。請不要使用其他網站的密碼。', 'Accounts are kept in the database. Passwords are stored scrambled and nobody can read them. Do not reuse a password from another site.')
