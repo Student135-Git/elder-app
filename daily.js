@@ -49,6 +49,73 @@ function renderMenu() {
 
 /* ---------- 食 喝水提醒 ---------- */
 const WATER_GOAL = 8;
+const WATER_TIMES = ['08:00', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'];
+
+/* Phone notifications (while the app is open or in the background).
+   'on' | 'off' | 'denied' | 'install' (iPhone: add to home screen first) | 'none' (not supported) */
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isInstalled = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function waterNotifyState() {
+  if (!('Notification' in window) || !('serviceWorker' in navigator)) return isIOS() && !isInstalled() ? 'install' : 'none';
+  if (Notification.permission === 'denied') return 'denied';
+  return Notification.permission === 'granted' && store.get('waterNotify', false) ? 'on' : 'off';
+}
+async function phoneNotify(title, body) {
+  if (waterNotifyState() !== 'on') return false;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    await reg.showNotification(title, { body, tag: 'water', renotify: true, icon: 'icon.svg', badge: 'icon.svg', data: { url: './#food-water' } });
+    return true;
+  } catch { return false; }
+}
+async function turnOnWaterNotify() {
+  const p = await Notification.requestPermission();
+  if (p === 'granted') {
+    store.set('waterNotify', true);
+    await phoneNotify('💧 喝水提醒已開啟', 'Water reminders are on. 每 2 小時提醒您喝水。');
+    showToast('已開啟手機通知\nNotifications on'); say('已開啟手機通知');
+  } else showToast('沒有開啟通知\nNotifications not allowed');
+  redraw();
+}
+function googleWaterLink(t) {
+  const d = new Date(Date.now() + DAY_MS); // start tomorrow
+  const day = ymd(d.getTime()).replace(/-/g, '');
+  const [h, m] = t.split(':');
+  const start = `${day}T${h}${m}00`, end = `${day}T${h}${String(Number(m) + 5).padStart(2, '0')}00`;
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('💧 喝水時間 Drink water')
+    + `&dates=${start}/${end}&ctz=Asia/Taipei&recur=${encodeURIComponent('RRULE:FREQ=DAILY')}`
+    + '&details=' + encodeURIComponent('喝一杯水 https://student135-git.github.io/elder-app/#food-water');
+}
+
+function waterNotifyHTML() {
+  const st = waterNotifyState();
+  const body = {
+    on: `<p class="wn-st ok">✅ ${bi('手機通知已開啟', 'Phone notifications are on')}</p>
+      <button type="button" class="dbtn ghost" data-d="waterTest">🔔 ${bi('試一下', 'Send a test')}</button>
+      <button type="button" class="dbtn ghost" data-d="waterNotifyOff">${bi('關閉手機通知', 'Turn off')}</button>`,
+    off: `<button type="button" class="dbtn big" data-d="waterNotifyOn" data-say="開啟手機通知">🔔 ${bi('開啟手機通知', 'Turn on phone notifications')}</button>
+      <p class="note">按下後，手機會問「允許通知嗎」，請按「允許」。<br><span lang="en">Your phone will ask to allow notifications — tap Allow.</span></p>`,
+    denied: `<p class="wn-st bad">⚠️ ${bi('通知被封鎖了', 'Notifications are blocked')}</p>
+      <p class="note">請到瀏覽器的網站設定，把「通知」改成「允許」，再回來這裡。<br><span lang="en">Allow notifications for this site in the browser's site settings, then come back.</span></p>`,
+    install: `<p class="wn-st bad">📲 ${bi('iPhone 要先加到主畫面', 'On iPhone, add the app to the home screen first')}</p>
+      <p class="note">在 Safari 按「分享」⬆️ →「加入主畫面」，再從主畫面打開生活助手，回到這裡開啟通知。<br><span lang="en">In Safari tap Share ⬆️ → Add to Home Screen, open the app from the home screen, then turn notifications on here.</span></p>`,
+    none: `<p class="note">這個瀏覽器不能顯示通知，請用下面的「手機行事曆」。<br><span lang="en">This browser can't show notifications — use the phone calendar below.</span></p>`,
+  }[st];
+  return `<section class="dcard">
+      <p class="dcard-t">📱 ${bi('手機通知', 'Phone notifications')}</p>
+      <p class="note">App 開著或在背景時，每 2 小時跳出通知提醒喝水（早上 7 點到晚上 8 點）。<br><span lang="en">While the app is open or in the background, a notification every 2 hours, 7 am to 8 pm.</span></p>
+      ${body}
+    </section>
+    <section class="dcard">
+      <p class="dcard-t">⏰ ${bi('加到手機行事曆（App 關了也會響）', 'Add to my phone calendar (rings even when the app is closed)')}</p>
+      <p class="note">每天 ${WATER_TIMES.join('、')} 響一次。<br><span lang="en">Rings every day at ${WATER_TIMES.join(', ')}.</span></p>
+      <a class="dbtn big" href="water-reminder.ics" download="喝水提醒.ics" data-say="加到手機行事曆">📅 ${bi('加到手機行事曆', 'Add to phone calendar')}</a>
+      <p class="note">iPhone：按「全部加入」。Android：用行事曆 App 打開下載的檔案；或用下面的 Google 日曆一個一個加。<br><span lang="en">iPhone: tap "Add All". Android: open the downloaded file with your calendar app, or add each time to Google Calendar below.</span></p>
+      <details class="wn-more"><summary>${bi('Google 日曆（一個時間一個）', 'Google Calendar, one time each')}</summary>
+        <div class="dslots">${WATER_TIMES.map((t) => `<a class="opt" href="${googleWaterLink(t)}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>
+      </details>
+    </section>`;
+}
 function getWater() { const w = store.get('water', null); return w && w.day === dToday() ? w : { day: dToday(), cups: 0, last: 0 }; }
 
 function renderWater() {
@@ -66,8 +133,9 @@ function renderWater() {
     </section>
     <section class="dcard">
       <button type="button" class="dtoggle" data-d="waterRemind" aria-pressed="${on}"><span class="dtoggle-box" aria-hidden="true"></span>${bi('每 2 小時提醒我喝水', 'Remind me every 2 hours')}</button>
-      <p class="note">App 開著的時候才會提醒（早上 7 點到晚上 8 點）。<br><span lang="en">Reminds only while the app is open, 7 am to 8 pm.</span></p>
-    </section>`);
+      <p class="note">App 開著的時候，畫面上會提醒（早上 7 點到晚上 8 點）。<br><span lang="en">Shows a reminder on screen while the app is open, 7 am to 8 pm.</span></p>
+    </section>
+    ${waterNotifyHTML()}`);
 }
 
 /* ---------- 行 帶我回家 ---------- */
@@ -517,6 +585,9 @@ document.addEventListener('click', (e) => {
   switch (d.d) {
     case 'water+': { const w = getWater(); w.cups = Math.min(20, w.cups + 1); w.last = Date.now(); store.set('water', w); redraw(); break; }
     case 'water-': { const w = getWater(); w.cups = Math.max(0, w.cups - 1); store.set('water', w); redraw(); break; }
+    case 'waterNotifyOn': turnOnWaterNotify(); break;
+    case 'waterNotifyOff': store.set('waterNotify', false); showToast('已關閉手機通知\nNotifications off'); redraw(); break;
+    case 'waterTest': phoneNotify('💧 該喝水了', '喝一杯水吧！Time to drink some water.').then((ok) => { if (!ok) showToast('通知沒有送出\nCould not show a notification'); }); break;
     case 'waterRemind': store.set('waterRemind', !store.get('waterRemind', true)); redraw(); break;
     case 'homeEdit': homeEdit = true; redraw(); break;
     case 'homeCancel': homeEdit = false; redraw(); break;
@@ -555,10 +626,12 @@ document.addEventListener('click', (e) => {
 let waterNagAt = 0;
 setInterval(() => {
   const hour = new Date().getHours(), w = getWater(), now = Date.now();
-  if (store.get('waterRemind', true) && hour >= 7 && hour < 20 && w.cups < WATER_GOAL
+  const notifyOn = waterNotifyState() === 'on';
+  if ((store.get('waterRemind', true) || notifyOn) && hour >= 7 && hour < 20 && w.cups < WATER_GOAL
       && now - Math.max(w.last, waterNagAt) > 2 * 3600e3 && (w.last || waterNagAt)) {
     waterNagAt = now;
-    showToast('該喝水了 💧\nTime to drink some water'); say('該喝水了');
+    if (document.hidden && notifyOn) phoneNotify('💧 該喝水了', `今天喝了 ${w.cups} / ${WATER_GOAL} 杯。Time to drink some water.`);
+    else { showToast('該喝水了 💧\nTime to drink some water'); say('該喝水了'); }
   }
   if (!waterNagAt) waterNagAt = now; // start counting from when the app opened
   if (currentView() === '' && !document.querySelector('.sheet-back')) {
@@ -567,3 +640,6 @@ setInterval(() => {
     if (Boolean(cur) !== Boolean(next) || (cur && !next.includes(cur.querySelector('.ev-alert-text span').textContent))) renderView();
   }
 }, 60000);
+
+// The service worker only shows notifications and opens the app when one is tapped (sw.js).
+if ('serviceWorker' in navigator) window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });

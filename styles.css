@@ -1216,3 +1216,12 @@ main { overflow-x: clip; }
 .hosp { display: grid; gap: .4rem; padding-top: .6rem; border-top: 1px solid var(--line); }
 .hosp-n { font-weight: 700; font-size: 1.1rem; }
 .hosp-n .en { display: block; font-weight: 500; font-size: .95rem; }
+
+/* 食 → 喝水提醒: phone notifications and calendar */
+.wn-st { font-weight: 700; padding: .5rem .8rem; border-radius: .9rem; }
+.wn-st.ok { background: #E6F4EA; color: #137333; }
+.wn-st.bad { background: #FCE8E6; color: var(--danger-ink, #B3261E); }
+.wn-st .bi { display: inline; } .wn-st .en { display: inline; margin-left: .3rem; color: inherit; }
+.wn-more summary { cursor: pointer; font-weight: 700; padding: .5rem 0; min-height: 2.8rem; }
+.wn-more summary .bi { display: inline; } .wn-more summary .en { display: inline; margin-left: .3rem; }
+.wn-more .opt { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; font-size: 1.15rem; }
