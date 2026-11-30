@@ -29,7 +29,7 @@ Motion: pages slide and fade between screens (direction follows forward / back),
   - Every booking: township (3D map) + typed address checked on a Google map → always tomorrow (no day choice) → time, grouped as 早上 Morning / 中午 Noon / 下午 Afternoon / 晚上 Night → **同意** unlocks **確認**. A time already booked that day shows as 已預約. Times are in `SERVICES`, periods in `PERIODS`. A 預約規則 (booking rules) note on the 住 page and the schedule step explains: every booking is for tomorrow, fixed service times, one booking per time per day, how to cancel.
   - 我的預約 lists the bookings made on this phone. 煮菜 and 我想當志工 were removed: volunteers use the KindWorld website.
 - **First visit:** a screen asks to save data on this phone (like cookies) and, optionally, to use location. The address step always has **用我現在的位置找鄉鎮** (tapping it asks the phone for location): it picks the township and centres the map only if the phone's location is good enough (±300 m for the map, ±3 km for the township); the elder still types and checks the address, and volunteers navigate to the typed address. Change it later under 住 → 資料和位置設定.
-- **Creating elder accounts:** `node tools/elder-accounts.js add 王奶奶 1234`, `add-file elders.csv` (name,password per line), or `list`. Needs the account database (`database/accounts.sql` + `DATABASE` in `config.js`).
+- **Creating elder accounts:** `node tools/elder-accounts.js add 王奶奶 123456` (passwords need 6+ characters after upgrade 2), `add-file elders.csv` (name,password per line), or `list`. Needs the account database (`database/accounts.sql` + `DATABASE` in `config.js`).
 
 ### 樂 → 花蓮活動 Hualien events (`events.js`, `events-data.js`)
 
@@ -50,6 +50,15 @@ From a friend's project "Hualien Events & Reminders", rebuilt in this app's styl
 
 - 今日菜單, 喝水提醒, 帶我回家, 散步紀錄, 健康知識, 聽音樂, 動腦遊戲 (memory match), 吃藥提醒, 看診預約 — all saved on this phone. Reminders show while the app is open and as a notice on the home screen; they are not phone notifications.
 - **Account database:** run `database/accounts.sql` in your own Supabase project and fill in `DATABASE` in `config.js`. Account names and bcrypt-scrambled passwords are then kept there (`accounts.js`); passwords are never readable. With it empty, accounts stay on each phone. Tested only against a stand-in server, not a real Supabase project yet.
+
+- **Account database, upgrade 2 (`database/upgrade-2-accounts-ngo.sql`)** — run it once in Supabase → SQL Editor after `accounts.sql`. It adds:
+  - sign-in sessions (the phone keeps a random token; the database keeps only its SHA-256), sign out ends the session;
+  - lockout: 5 wrong passwords lock the account for 10 minutes; new passwords need 6+ characters (NGOs 8+); old 4-character accounts still sign in;
+  - change password and delete account (**👤 我的帳號**, `#account`, linked at the bottom of the home screen);
+  - profile sync: volunteer points and hours follow the account to another phone;
+  - **NGO accounts** (`#ngo`, `account.js`): an organisation applies with name, email, phone; it stays *pending* until you approve it. Approved NGOs publish volunteer work, saved in `ngo_missions` in KindWorld's mission format (`organizer` / `organizerId` come from the approved account) and sent to KindWorld's `missions` table when `KINDWORLD` in `config.js` is filled in. The work shows only in KindWorld, not in 生活助手.
+  - Approve NGOs in the SQL Editor: `select * from ngo_requests;` then `select ngo_approve('帳號名稱');` (or `select ngo_approve('帳號名稱', false);` to reject). The app's public key cannot call these.
+  - Tested in PGlite (Postgres 17 in Node) with 28 checks; the app flows were tested against `mock.js`.
 
 ### Look and checks
 

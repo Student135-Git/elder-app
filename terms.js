@@ -40,8 +40,9 @@ const TERMS = [
   ['👤', '您的帳號', 'Your account', [
     ['預約打掃和陪伴散步要有帳號。', 'You must have an account to book cleaning or a walk.'],
     ['請自己保管密碼，不要告訴別人。', 'Keep your password safe. Do not tell your password to other persons.'],
-    ['我們把帳號名稱和加密後的密碼存在 Supabase 資料庫。我們看不到您的密碼。', 'We keep your account name and a coded copy of your password in a Supabase database. We cannot see your password.'],
-    ['如果要刪除帳號，請聯絡我們（見第 14 條）。', 'To delete your account, speak to us (refer to item 14).'],
+    ['新密碼至少要 6 個字。密碼連續錯 5 次，帳號會鎖 10 分鐘。', 'A new password must have 6 or more characters. After 5 wrong passwords, the account locks for 10 minutes.'],
+    ['我們把帳號名稱、加密後的密碼和志工積分存在 Supabase 資料庫。我們看不到您的密碼。', 'We keep your account name, a coded copy of your password and your volunteer points in a Supabase database. We cannot see your password.'],
+    ['您可以在「我的帳號」修改密碼、登出或刪除帳號。刪除後不能復原。', 'In My account, you can change your password, sign out or delete your account. You cannot get a deleted account back.'],
   ]],
   ['💾', '存在您手機上的資料', 'Data on your phone', [
     ['這個 App 把您的設定、藥、看診、預約、行程、購物和家人聯絡方式存在這支手機上。', 'This app keeps your settings, medicines, appointments, bookings, trips, orders and family contacts on this phone.'],
@@ -75,6 +76,13 @@ const TERMS = [
     ['活動可能改時間或取消。出發前請先問主辦單位。', 'An event can change or stop. Before you go, ask the organizer.'],
     ['每日智慧語改寫自《法句經》，不是慈濟或寺院的官方內容。', 'The daily wise words come from the Dhammapada in simple words. They are not official text of Tzu Chi or a temple.'],
   ]],
+  ['🏢', 'NGO 組織帳號', 'NGO accounts', [
+    ['NGO 要先申請帳號。我們確認組織以後，帳號才能發布志工活動。', 'An NGO must apply for an account. The account can publish volunteer work only after we check the organization.'],
+    ['NGO 要提供組織名稱、Email 和電話。這些資料會和活動一起送到 KindWorld。', 'The NGO gives its name, email and telephone number. This data goes to KindWorld with the volunteer work.'],
+    ['NGO 要確定活動內容正確、安全，並照顧參加的志工。', 'The NGO must make sure that the volunteer work is correct and safe. The NGO is responsible for its volunteers.'],
+    ['志工在 KindWorld 報名。KindWorld 有它自己的條款。', 'Volunteers sign up in KindWorld. KindWorld has its own terms.'],
+    ['如果活動不正確或不安全，我們可以刪除活動或停用帳號。', 'If the work is not correct or not safe, we can delete it or stop the account.'],
+  ]],
   ['⚖️', '我們的責任', 'Our responsibility', [
     ['我們盡力讓 App 正常運作，但不能保證它一直沒有錯誤或一直可以用。', 'We try to keep the app correct and available. We cannot make sure that it always has no errors or always works.'],
     ['因為使用這個 App 造成的損失，我們不負責，法律另有規定的除外。', 'We are not responsible for damage or loss that comes from the use of this app, unless the law tells otherwise.'],
@@ -85,7 +93,7 @@ const TERMS = [
     ['改了以後繼續使用 App，就表示您同意新的條款。', 'If you use the app after a change, you agree to the new terms.'],
   ]],
   ['✉️', '聯絡我們', 'Speak to us', [
-    ['有問題、要刪除帳號或發現錯誤，請到 GitHub 的問題回報頁面留言。', 'Write to us on the GitHub Issues page. Use it for questions, errors or to delete your account.'],
+    ['有問題、忘記密碼或發現錯誤，請到 GitHub 的問題回報頁面留言。', 'Write to us on the GitHub Issues page. Use it for questions, errors or a lost password.'],
   ]],
 ];
 

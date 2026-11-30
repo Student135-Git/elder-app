@@ -109,7 +109,7 @@ const signedUp = (j) => j.taken.length + (j.extra || 0);
 const getJobs = () => vget('tc_jobs', []);
 const saveJobs = (j) => vset('tc_jobs', j);
 const getUsers = () => vget('tc_users', {});
-const saveUsers = (u) => vset('tc_users', u);
+const saveUsers = (u, quiet) => { vset('tc_users', u); if (!quiet && typeof syncProfile === 'function') syncProfile(); };
 const sessionName = () => vget('tc_session', null);
 
 function me() {
@@ -122,6 +122,7 @@ function updateMe(fn) {
   const us = getUsers();
   if (!n || !us[n]) return;
   fn(us[n]);
+  us[n].saved = Date.now();
   saveUsers(us);
 }
 
@@ -466,30 +467,45 @@ function renderVol() {
   renderBoard(u);
 }
 
+// Password rules: new accounts need 6+ characters (the old database allowed 4, so sign-in still accepts those).
+const PW_MIN = 6;
+let authBusy = false;
+
 function renderSignIn(role = 'vol') {
-  const g = role === 'give';
+  const g = role !== 'vol';
   const T = (zh, en) => (g ? B(zh, en) : L(zh, en));
+  const up = vMode === 'signup';
+  const last = vget('tc_lastName', '');
   app.innerHTML = `
-    ${g ? pageHead(LOTUS, '登入', 'Sign in') : vHead(L('志工登入', 'Volunteer sign in'))}
+    ${g ? pageHead('👤', up ? '建立帳號' : '登入', up ? 'Create account' : 'Sign in') : vHead(L('志工登入', 'Volunteer sign in'))}
     <div class="vwrap">
       ${g ? '' : langRow()}
       <section class="vcard">
         <div class="seg wide" role="group">
-          <button type="button" data-v="mode" data-m="signin" aria-pressed="${vMode === 'signin'}">${T('登入', 'Sign in')}</button>
-          <button type="button" data-v="mode" data-m="signup" aria-pressed="${vMode === 'signup'}">${T('建立帳號', 'Create account')}</button>
+          <button type="button" data-v="mode" data-m="signin" aria-pressed="${!up}">${T('登入', 'Sign in')}</button>
+          <button type="button" data-v="mode" data-m="signup" aria-pressed="${up}">${T('建立帳號', 'Create account')}</button>
         </div>
-        <label class="flabel gap" for="v-name">${T('名稱', 'Name')}</label>
-        <input class="in" id="v-name" autocomplete="username" maxlength="20">
-        <label class="flabel gap" for="v-pw">${T('密碼（至少 4 個字）', 'Password (at least 4 characters)')}</label>
-        <input class="in" id="v-pw" type="password" autocomplete="${vMode === 'signin' ? 'current-password' : 'new-password'}" maxlength="40">
+        <label class="flabel gap" for="v-name">${T('帳號名稱', 'Account name')}</label>
+        <input class="in" id="v-name" autocomplete="username" maxlength="20" value="${up ? '' : esc(last)}" placeholder="${up ? '例：王小明' : ''}">
+        ${up ? `<p class="vnote">${T('2 到 20 個字，可以用中文。別人會看到這個名稱。', '2–20 characters; Chinese is fine. Others can see this name.')}</p>` : ''}
+        <label class="flabel gap" for="v-pw">${up ? T(`密碼（至少 ${PW_MIN} 個字）`, `Password (at least ${PW_MIN} characters)`) : T('密碼', 'Password')}</label>
+        <div class="pw-wrap">
+          <input class="in" id="v-pw" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" maxlength="72">
+          <button type="button" class="pw-eye" data-v="eye" aria-pressed="false" aria-label="顯示密碼 Show password">👁️</button>
+        </div>
+        ${up ? `<label class="flabel gap" for="v-pw2">${T('再打一次密碼', 'Type the password again')}</label>
+        <input class="in" id="v-pw2" type="password" autocomplete="new-password" maxlength="72">` : ''}
         <p class="ferr" id="v-err" role="alert" hidden></p>
-        ${vMode === 'signup' ? `<p class="vnote">${T('建立帳號，就表示您同意', 'By making an account you agree to the')} <a href="#terms">${T('使用條款', 'Terms')}</a>。</p>` : ''}
-        <button type="button" class="btn-primary gap" data-v="auth">${vMode === 'signin' ? T('登入', 'Sign in') : T('建立帳號', 'Create account')}</button>
+        ${up ? `<p class="vnote">${T('建立帳號，就表示您同意', 'By making an account you agree to the')} <a href="#terms">${T('使用條款', 'Terms')}</a>。</p>` : ''}
+        <button type="button" class="btn-primary gap" data-v="auth" id="v-go">${up ? T('建立帳號', 'Create account') : T('登入', 'Sign in')}</button>
+        ${up ? '' : `<p class="vnote">${T('忘記密碼？請看使用條款的「聯絡我們」。', 'Forgot the password? See "Speak to us" in the Terms.')}</p>`}
         <p class="vnote">${accounts.on
           ? T('帳號存在資料庫，密碼會加密保存，沒有人看得到。請不要使用其他網站的密碼。', 'Accounts are kept in the database. Passwords are stored scrambled and nobody can read them. Do not reuse a password from another site.')
           : T('示範版：帳號只存在這個瀏覽器。請不要使用其他網站的密碼。', 'Prototype: accounts stay in this browser. Do not reuse a password from another site.')}</p>
+        <p class="vnote"><a href="#ngo">🏢 ${T('NGO 組織請按這裡', 'NGOs: tap here')}</a></p>
       </section>
     </div>`;
+  if (!up && last) qs('#v-pw').focus({ preventScroll: true });
 }
 
 async function hashPw(name, pw) {
@@ -500,48 +516,102 @@ async function hashPw(name, pw) {
   } catch { return 'x' + btoa(unescape(encodeURIComponent(text))); }
 }
 
+// Signed in: keep this phone's copy of the volunteer record, and take the database copy when it is newer.
+function startSession(name, serverProfile) {
+  const us = getUsers();
+  const key = Object.keys(us).find((k) => k.toLowerCase() === name.toLowerCase()) || name;
+  const local = us[key] || { points: 0, earned: 0, hours: 0, city: '', jobs: [], created: Date.now() };
+  const remote = serverProfile && typeof serverProfile === 'object' && serverProfile.saved ? serverProfile : null;
+  us[key] = remote && (!local.saved || remote.saved > local.saved) ? { ...local, ...remote } : local;
+  delete us[key].h; // with the database, the password check lives there, not on the phone
+  saveUsers(us, true);
+  vset('tc_session', key);
+  vset('tc_lastName', key);
+}
+
 async function doAuth() {
+  if (authBusy) return;
+  const up = vMode === 'signup';
   const name = qs('#v-name').value.trim();
   const pw = qs('#v-pw').value;
   const err = qs('#v-err');
-  const giveSide = /^give/.test(currentView());
-  const fail = (zh, en) => { err.hidden = false; err.innerHTML = giveSide ? B(zh, en) : L(zh, en); };
-  if (name.length < 2) return fail('名稱至少 2 個字。', 'Name needs at least 2 characters.');
-  if (pw.length < 4) return fail('密碼至少 4 個字。', 'Password needs at least 4 characters.');
-  const key = Object.keys(getUsers()).find((k) => k.toLowerCase() === name.toLowerCase());
-  const h = await hashPw(name, pw);
-  if (accounts.on) {
-    // The account database decides; this phone keeps the volunteer's points and history.
-    let res;
-    try { res = await (vMode === 'signup' ? accounts.register(name, pw) : accounts.login(name, pw)); }
-    catch { return fail('無法連線到帳號資料庫，請稍後再試。', 'Could not reach the account database. Please try again.'); }
-    if (!res.ok) {
-      return res.error === 'taken' ? fail('這個名稱已經有人用了。', 'That name is already taken.')
-        : res.error === 'invalid' ? fail('名稱要 2 到 20 個字，密碼至少 4 個字。', 'Name 2–20 characters, password at least 4.')
-          : fail('名稱或密碼不正確。', 'Name or password is not correct.');
+  const giveSide = !/^vol/.test(currentView());
+  const fail = (zh, en) => { err.hidden = false; err.innerHTML = giveSide ? B(zh, en) : L(zh, en); say(zh); };
+  if (name.length < 2 || name.length > 20) return fail('帳號名稱要 2 到 20 個字。', 'The account name needs 2–20 characters.');
+  if (!pw) return fail('請打密碼。', 'Please type your password.');
+  if (up && pw.length < PW_MIN) return fail(`密碼至少 ${PW_MIN} 個字。`, `The password needs at least ${PW_MIN} characters.`);
+  if (up && qs('#v-pw2').value !== pw) return fail('兩次的密碼不一樣，請再打一次。', 'The two passwords are not the same. Please type them again.');
+
+  const btn = qs('#v-go');
+  const label = btn.innerHTML;
+  authBusy = true; btn.disabled = true; btn.innerHTML = giveSide ? B('請稍候…', 'Please wait…') : L('請稍候…', 'Please wait…');
+  try {
+    if (accounts.on) {
+      let res;
+      try { res = await (up ? accounts.register(name, pw) : accounts.login(name, pw)); }
+      catch { return fail('無法連線到帳號資料庫，請稍後再試。', 'Could not reach the account database. Please try again.'); }
+      if (!res.ok) {
+        if (res.error === 'taken') return fail('這個名稱已經有人用了，請換一個。', 'That name is already taken. Please choose another.');
+        if (res.error === 'invalid') return fail(`名稱要 2 到 20 個字，密碼至少 ${PW_MIN} 個字。`, `Name 2–20 characters, password at least ${PW_MIN}.`);
+        if (res.error === 'locked') return fail(`密碼錯太多次，請 ${res.minutes || 10} 分鐘後再試。`, `Too many wrong passwords. Try again in ${res.minutes || 10} minutes.`);
+        return fail('名稱或密碼不正確。', 'Name or password is not correct.');
+      }
+      if (res.role === 'ngo') { startSession(res.name, res.profile); vset('tc_role', 'ngo'); go('#ngo'); return; }
+      vset('tc_role', 'elder');
+      startSession(res.name, res.profile);
+    } else {
+      const key = Object.keys(getUsers()).find((k) => k.toLowerCase() === name.toLowerCase());
+      const h = await hashPw(name, pw);
+      if (up) {
+        if (key) return fail('這個名稱已經有人用了，請換一個。', 'That name is already taken. Please choose another.');
+        const us = getUsers();
+        us[name] = { h, points: 0, earned: 0, hours: 0, city: '', jobs: [], created: Date.now() };
+        saveUsers(us);
+        vset('tc_session', name); vset('tc_lastName', name);
+      } else {
+        const u = key ? getUsers()[key] : null;
+        if (!u || u.h !== h) return fail('名稱或密碼不正確。', 'Name or password is not correct.');
+        vset('tc_session', key); vset('tc_lastName', key);
+      }
     }
-    const us = getUsers();
-    const local = key || res.name;
-    if (!us[local]) us[local] = { points: 0, earned: 0, hours: 0, city: '', jobs: [], created: Date.now() };
-    delete us[local].h; // the password check lives in the database, not on the phone
-    saveUsers(us);
-    vset('tc_session', local);
+    vMode = 'signin'; // next time the form is for signing in
+    showToast(up ? '帳號建立好了\nAccount created' : '登入成功\nSigned in');
+    say(up ? '帳號建立好了' : '登入成功');
     rerender();
-    return;
+  } finally {
+    authBusy = false;
+    if (btn.isConnected) { btn.disabled = false; btn.innerHTML = label; }
   }
-  if (vMode === 'signup') {
-    if (key) return fail('這個名稱已經有人用了。', 'That name is already taken.');
-    const us = getUsers();
-    us[name] = { h, points: 0, earned: 0, hours: 0, city: '', jobs: [], created: Date.now() };
-    saveUsers(us);
-    vset('tc_session', name);
-  } else {
-    const u = key ? getUsers()[key] : null;
-    if (!u || u.h !== h) return fail('名稱或密碼不正確。', 'Name or password is not correct.');
-    vset('tc_session', key);
-  }
-  rerender();
 }
+
+async function signOut() {
+  await accounts.logout();
+  vset('tc_session', null);
+  vset('tc_role', null);
+  showToast('已登出\nSigned out'); say('已登出');
+}
+
+// Volunteer points and hours follow the account to another phone (needs database upgrade 2).
+let profileTimer = null;
+function syncProfile() {
+  clearTimeout(profileTimer);
+  profileTimer = setTimeout(() => {
+    const u = me();
+    if (!u || !accounts.on || !accounts.token()) return;
+    const { name, h, ...profile } = u;
+    accounts.saveProfile(profile).catch(() => {});
+  }, 1500);
+}
+
+// On start: if the database ended this phone's session (password changed, account deleted), sign out here too.
+window.addEventListener('load', async () => {
+  if (!accounts.on || !accounts.token() || !sessionName()) return;
+  try {
+    const res = await accounts.session();
+    if (!res.ok && res.error === 'signed_out') { await signOut(); if (/^(home|vol|give|account|ngo)/.test(currentView())) rerender(); }
+    else if (res.ok) vset('tc_role', res.role || 'elder');
+  } catch { /* offline: keep the session on this phone */ }
+});
 
 function renderCityPick(u) {
   app.innerHTML = `
@@ -826,7 +896,13 @@ document.addEventListener('click', (e) => {
     case 'lang': vlang = d.l === 'en' ? 'en' : 'zh'; vset('tc_lang', vlang); rerender(); break;
     case 'mode': vMode = d.m; rerender(); break;
     case 'auth': doAuth(); break;
-    case 'signout': vset('tc_session', null); rerender(); break;
+    case 'signout': signOut().then(rerender); break;
+    case 'eye': {
+      const on = el.getAttribute('aria-pressed') !== 'true';
+      el.setAttribute('aria-pressed', String(on));
+      document.querySelectorAll('#v-pw, #v-pw2').forEach((i) => { i.type = on ? 'text' : 'password'; });
+      break;
+    }
     case 'setcity': pickTown(el, () => { updateMe((u) => { u.city = d.c; }); shareStats(); rerender(); }); break;
     case 'take': takeJob(d.id); break;
     case 'finish': twoTap(el, L('再按一次，確定完成', 'Tap again to confirm'), () => finishJob(d.id)); break;
@@ -848,7 +924,7 @@ document.addEventListener('change', (e) => {
   if (e.target.id === 'f-date') { draft.date = e.target.value; syncDraft(); }
 });
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && (e.target.id === 'v-name' || e.target.id === 'v-pw')) doAuth();
+  if (e.key === 'Enter' && ['v-name', 'v-pw', 'v-pw2'].includes(e.target.id)) doAuth();
 });
 
 /* ---------- bottom sheet picker ---------- */

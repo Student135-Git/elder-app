@@ -320,7 +320,11 @@ function renderHome() {
       <span class="sos-num">119</span>
       <span class="sos-text"><span>緊急求救</span><span class="en" lang="en">Emergency call</span></span>
     </a>
-    <p class="home-foot"><a href="#terms">📜 使用條款 <span lang="en">Terms</span></a></p>`;
+    <p class="home-foot">
+      <a href="#account" data-say="我的帳號">👤 ${typeof sessionName === 'function' && sessionName() ? esc(sessionName()) : '我的帳號'} <span lang="en">${typeof sessionName === 'function' && sessionName() ? 'Account' : 'Sign in'}</span></a>
+      <a href="#ngo" data-say="NGO">🏢 NGO</a>
+      <a href="#terms">📜 使用條款 <span lang="en">Terms</span></a>
+    </p>`;
 }
 
 /* ===== Category pages (藥 食 行 育 樂 住) ===== */
@@ -620,6 +624,8 @@ function renderView() {
   else if (view === 'fun-dance') renderVideoPage('dance');
   else if (view === 'fun-events') renderEvents();
   else if (view === 'terms') renderTerms();
+  else if (view === 'account') renderAccount();
+  else if (view === 'ngo') renderNgo();
   else if (DAILY_PAGES[view]) DAILY_PAGES[view]();
   else if (view === 'give') renderGive();
   else if (view === 'give-new') renderGiveNew();

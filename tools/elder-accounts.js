@@ -4,7 +4,7 @@
    Uses the same two values as the app (DATABASE in config.js),
    so run database/accounts.sql in Supabase first.
 
-   Create one:    node tools/elder-accounts.js add 王奶奶 1234
+   Create one:    node tools/elder-accounts.js add 王奶奶 123456   (6+ characters)
    Create many:   node tools/elder-accounts.js add-file elders.csv
                   (one "name,password" per line)
    List all:      node tools/elder-accounts.js list

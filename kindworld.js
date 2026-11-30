@@ -91,6 +91,14 @@ const kw = (() => {
         body: JSON.stringify({ doc_id: String(j.id), data: toMission(j), updated_at: new Date().toISOString() }),
       });
     },
+    // An NGO mission, already in KindWorld's format (made in account.js).
+    saveMission(docId, data) {
+      return req(`${base}?on_conflict=doc_id`, {
+        method: 'POST',
+        headers: { Prefer: 'resolution=merge-duplicates,return=minimal' },
+        body: JSON.stringify({ doc_id: String(docId), data, updated_at: new Date().toISOString() }),
+      });
+    },
     remove(id) {
       return req(`${base}?doc_id=eq.${encodeURIComponent(id)}`, { method: 'DELETE' });
     },
