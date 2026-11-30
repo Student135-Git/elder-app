@@ -1,0 +1,37 @@
+# Supabase pauses free projects after about a week without use, and then
+# sign-in stops working. Once a day this asks the account database one
+# harmless question (is this made-up session key signed in? — no), which
+# counts as use. It reads the URL and the public key from config.js, so
+# nothing secret is needed. Run it by hand from the Actions tab too.
+name: Keep the database awake
+
+on:
+  schedule:
+    - cron: '30 1 * * *' # 09:30 Taiwan time
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask the account database one question
+        run: |
+          url=$(sed -n "/const DATABASE/,/};/s/.*url: *'\([^']*\)'.*/\1/p" config.js)
+          key=$(sed -n "/const DATABASE/,/};/s/.*anonKey: *'\([^']*\)'.*/\1/p" config.js)
+          if [ -z "$url" ] || [ -z "$key" ]; then echo "No DATABASE in config.js — nothing to do."; exit 0; fi
+          for i in 1 2 3; do
+            answer=$(curl -s -m 30 -X POST "$url/rest/v1/rpc/elder_session" \
+              -H "apikey: $key" -H "Authorization: Bearer $key" -H "Content-Type: application/json" \
+              -d '{"p_token":"keep-awake"}')
+            echo "Database answered: $answer"
+            case "$answer" in *signed_out*) exit 0 ;; esac
+            sleep 20
+          done
+          echo "::error::The database did not answer. It may be paused: open Supabase and press Resume project."
+          exit 1
