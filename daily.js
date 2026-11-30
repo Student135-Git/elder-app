@@ -299,7 +299,7 @@ function flipCard(i) {
 const MED_SLOTS = [['am', '早上', 'Morning', 8], ['noon', '中午', 'Noon', 12], ['pm', '晚上', 'Evening', 18], ['night', '睡前', 'Bedtime', 21]];
 const getMeds = () => { const m = store.get('meds', []); return Array.isArray(m) ? m : []; };
 function getTaken() { const t = store.get('medTaken', null); return t && t.day === dToday() ? t : { day: dToday(), done: {} }; }
-let medDraft = { name: '', slots: ['am'] };
+let medDraft = { name: '', slots: ['am'], meal: '' };
 
 // Doses whose time has come today and are not ticked yet.
 function medsDue() {
@@ -307,34 +307,119 @@ function medsDue() {
   return getMeds().flatMap((m) => m.slots.filter((s) => { const slot = MED_SLOTS.find((x) => x[0] === s); return slot && slot[3] <= hour && !done[m.id + '|' + s]; }).map((s) => ({ m, s })));
 }
 
+const MED_MEALS = { before: ['飯前', 'Before meals'], after: ['飯後', 'After meals'] };
+const hhmm = (ts) => { const d = new Date(ts); return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const slotOf = (id) => MED_SLOTS.find((x) => x[0] === id);
+const LATE_MIN = 30; // a dose more than 30 minutes past its time counts as late
+
+// Every dose today: [{ k, m, slot }] in time order.
+function todayDoses() {
+  const meds = getMeds();
+  return MED_SLOTS.flatMap((slot) => meds.filter((m) => m.slots.includes(slot[0])).map((m) => ({ k: m.id + '|' + slot[0], m, slot })));
+}
+
+// A 30-day log of what was planned and taken: { 'YYYY-MM-DD': { items: [[k, name, slotId]], done: { k: ts } } }.
+function getMedLog() { const l = store.get('medLog', {}); return l && typeof l === 'object' && !Array.isArray(l) ? l : {}; }
+function snapMedLog() {
+  const log = getMedLog();
+  const doses = todayDoses();
+  if (!doses.length && !log[dToday()]) return log;
+  log[dToday()] = { items: doses.map((x) => [x.k, x.m.name, x.slot[0]]), done: { ...getTaken().done } };
+  const keep = ymd(Date.now() - 30 * DAY_MS);
+  Object.keys(log).forEach((day) => { if (day < keep) delete log[day]; });
+  store.set('medLog', log);
+  return log;
+}
+
+function medDayText() {
+  const done = getTaken().done;
+  const who = getFamily().me.trim();
+  const doses = todayDoses();
+  const lines = doses.map(({ k, m, slot }) => `${done[k] ? '✅' : '⬜'} ${slot[1]} ${m.name}${done[k] ? `　${hhmm(done[k])} 已吃` : '　還沒吃'}`);
+  const taken = doses.filter((x) => done[x.k]).length;
+  return [`【生活助手】${who ? who + ' ' : ''}今天的吃藥紀錄`, `Medicine today: ${taken} / ${doses.length} taken`, '', ...lines, '', `時間 Time: ${fmtWhen(Date.now())}`].join('\n');
+}
+
+function medHistoryRow(day, r) {
+  const label = new Intl.DateTimeFormat('zh-TW', { month: 'numeric', day: 'numeric', weekday: 'short' }).format(evDay(day));
+  if (!r || !r.items.length) return `<li class="mh-row none"><span class="mh-d">${label}</span><span class="mh-n">${bi('沒有紀錄', 'No record')}</span></li>`;
+  const got = r.items.filter(([k]) => r.done[k]).length;
+  const missed = r.items.filter(([k]) => !r.done[k]).map(([, name, s]) => `${slotOf(s) ? slotOf(s)[1] : ''} ${dEsc(name)}`);
+  const all = got === r.items.length;
+  return `<li class="mh-row${all ? ' ok' : ' miss'}"><span class="mh-d">${label}</span><span class="mh-n">${all ? '✅' : '⚠️'} ${got} / ${r.items.length}</span>${missed.length ? `<span class="mh-miss">沒吃：${missed.join('、')}</span>` : ''}</li>`;
+}
+
 function renderPills() {
   const meds = getMeds(), done = getTaken().done;
-  const hour = new Date().getHours();
-  const total = meds.reduce((n, m) => n + m.slots.length, 0);
-  const taken = meds.reduce((n, m) => n + m.slots.filter((s) => done[m.id + '|' + s]).length, 0);
+  const now = new Date(), nowMin = now.getHours() * 60 + now.getMinutes();
+  const doses = todayDoses();
+  const total = doses.length;
+  const taken = doses.filter((x) => done[x.k]).length;
+  const late = doses.filter((x) => !done[x.k] && nowMin - x.slot[3] * 60 > LATE_MIN).length;
+  const log = snapMedLog();
+
   const groups = MED_SLOTS.map(([id, zh, en, h]) => {
     const list = meds.filter((m) => m.slots.includes(id));
     if (!list.length) return '';
+    const past = nowMin - h * 60;
     return `<section class="dcard">
       <p class="dcard-t">${zh} <span class="en" lang="en">${en}</span>　<span class="en">${String(h).padStart(2, '0')}:00</span></p>
-      ${list.map((m) => { const k = m.id + '|' + id, ok = Boolean(done[k]); return `<button type="button" class="dtoggle med${!ok && h <= hour ? ' due' : ''}" data-d="medTick" data-k="${k}" aria-pressed="${ok}" data-say="${dEsc(m.name)}"><span class="dtoggle-box" aria-hidden="true"></span><span class="bi"><span>${dEsc(m.name)}</span><span class="en" lang="en">${ok ? '已吃 Taken' : h <= hour ? '該吃了 Time to take it' : '還沒到時間 Later today'}</span></span></button>`; }).join('')}
+      ${list.map((m) => {
+        const k = m.id + '|' + id, ok = Boolean(done[k]);
+        const isLate = !ok && past > LATE_MIN, due = !ok && past >= 0;
+        const meal = MED_MEALS[m.meal];
+        const status = ok ? `已吃 ${hhmm(done[k])} · Taken at ${hhmm(done[k])}`
+          : isLate ? `還沒吃・已過 ${past >= 120 ? `${Math.floor(past / 60)} 小時` : `${past} 分鐘`} · Late`
+          : due ? '該吃了 · Time to take it' : '還沒到時間 · Later today';
+        return `<button type="button" class="dtoggle med${due ? ' due' : ''}${isLate ? ' late' : ''}" data-d="medTick" data-k="${k}" aria-pressed="${ok}" data-say="${dEsc(m.name)}"><span class="dtoggle-box" aria-hidden="true"></span><span class="bi"><span>${dEsc(m.name)}${meal ? ` <span class="med-meal">${meal[0]}</span>` : ''}</span><span class="en" lang="en">${status}${meal ? ` · ${meal[1]}` : ''}</span></span></button>`;
+      }).join('')}
     </section>`;
   }).join('');
+
+  // The 7 days before today, newest first.
+  const history = Array.from({ length: 7 }, (_, i) => ymd(Date.now() - (i + 1) * DAY_MS)).map((day) => medHistoryRow(day, log[day])).join('');
+
+  const enc = encodeURIComponent(medDayText());
+  const wa = getFamily().people.map((p, i) => ({ name: p.name || `家人 ${i + 1}`, n: waNumber(p.phone) })).filter((p) => p.n);
+  const mealOpts = [['before', ...MED_MEALS.before], ['after', ...MED_MEALS.after], ['', '不限', 'Any time']];
+
   dailyPage('⏰', '吃藥提醒', 'Medication reminder', 'medicine', `
-    ${total ? `<p class="dlead">今天吃了 <strong>${taken}</strong> / ${total} 次 <span class="en" lang="en">${taken} of ${total} doses today</span></p>${groups}`
+    ${total ? `<div class="med-sum">
+        <span class="ok">✅ 已吃 ${taken}<span class="en" lang="en">Taken</span></span>
+        <span class="bad">⚠️ 未吃 ${late}<span class="en" lang="en">Late</span></span>
+        <span>⏳ 待吃 ${total - taken - late}<span class="en" lang="en">Later</span></span>
+      </div>${groups}`
       : `<p class="dempty">${bi('還沒有藥。請在下面新增。', 'No medicine yet. Add one below.')}</p>`}
+    ${total ? `<section class="dcard">
+      <p class="dcard-t">${bi('把今天的紀錄傳給家人', "Send today's record to family")}</p>
+      <a class="action notify line" href="https://line.me/R/share?text=${enc}" target="_blank" rel="noopener" data-say="用 LINE 傳給家人">
+        <span class="action-icon" aria-hidden="true">🟢</span>
+        <span class="action-text"><span>用 LINE 傳給家人</span><span class="en" lang="en">Send on LINE</span></span>
+      </a>
+      ${wa.map((p) => `<a class="action notify wa" href="https://wa.me/${p.n}?text=${enc}" target="_blank" rel="noopener">
+        <span class="action-icon" aria-hidden="true">💬</span>
+        <span class="action-text"><span>WhatsApp 傳給 ${dEsc(p.name)}</span><span class="en" lang="en">Send on WhatsApp</span></span>
+      </a>`).join('')}
+    </section>` : ''}
     <section class="dcard" id="med-form">
       <p class="dcard-t">＋ ${bi('新增藥品', 'Add a medicine')}</p>
       <label class="flabel" for="med-name">藥名 <span class="en" lang="en">Name</span></label>
       <input class="in" id="med-name" maxlength="24" value="${dEsc(medDraft.name)}" placeholder="例：血壓藥 · e.g. blood pressure pill">
       <p class="flabel">什麼時候吃 <span class="en" lang="en">When</span></p>
       <div class="dslots">${MED_SLOTS.map(([id, zh, en]) => `<button type="button" class="opt" data-d="medSlot" data-k="${id}" aria-pressed="${medDraft.slots.includes(id)}">${bi(zh, en)}</button>`).join('')}</div>
+      <p class="flabel">飯前還是飯後 <span class="en" lang="en">With meals</span></p>
+      <div class="dslots three">${mealOpts.map(([id, zh, en]) => `<button type="button" class="opt" data-d="medMeal" data-k="${id}" aria-pressed="${(medDraft.meal || '') === id}">${bi(zh, en)}</button>`).join('')}</div>
       <p class="ferr" id="med-err" role="alert" hidden></p>
       <button type="button" class="dbtn" data-d="medAdd">${bi('新增', 'Add')}</button>
     </section>
     ${meds.length ? `<section class="dcard"><p class="dcard-t">${bi('我的藥', 'My medicines')}</p>
-      ${meds.map((m) => `<div class="drow"><span class="drow-t">${dEsc(m.name)}<span class="en">${m.slots.map((s) => MED_SLOTS.find((x) => x[0] === s)[1]).join('、')}</span></span><button type="button" class="btn-ghost sm danger" data-d="medDel" data-id="${m.id}">${bi('刪除', 'Remove')}</button></div>`).join('')}</section>` : ''}
-    <p class="note-box">請照醫師和藥師的指示用藥。App 開著時，首頁會提醒還沒吃的藥。<br><span lang="en">Follow your doctor and pharmacist. While the app is open, the home screen shows doses not yet taken.</span></p>`);
+      ${meds.map((m) => `<div class="drow"><span class="drow-t">${dEsc(m.name)}${MED_MEALS[m.meal] ? ` <span class="med-meal">${MED_MEALS[m.meal][0]}</span>` : ''}<span class="en">${m.slots.map((s) => slotOf(s)[1]).join('、')}</span></span><button type="button" class="btn-ghost sm danger" data-d="medDel" data-id="${m.id}">${bi('刪除', 'Remove')}</button></div>`).join('')}</section>` : ''}
+    ${meds.length ? `<section class="dcard">
+      <p class="dcard-t">${bi('過去 7 天', 'Last 7 days')}</p>
+      <ul class="mh-list">${history}</ul>
+      <p class="note">只記錄有打開 App 的日子。<br><span lang="en">Only days the app was opened are recorded.</span></p>
+    </section>` : ''}
+    <p class="note-box">請照醫師和藥師的指示用藥。App 開著時，首頁會提醒還沒吃的藥；過了 ${LATE_MIN} 分鐘還沒吃會變紅色。<br><span lang="en">Follow your doctor and pharmacist. While the app is open, the home screen shows doses not yet taken; doses ${LATE_MIN} minutes late turn red.</span></p>`);
 }
 
 /* ---------- 藥 看診預約 (my appointments) ---------- */
@@ -342,6 +427,28 @@ const getVisits = () => { const v = store.get('visits', []); return (Array.isArr
 let visitDraft = { place: '', date: '', time: '09:00', note: '' };
 const daysUntil = (date) => Math.round((evDay(date) - evToday()) / DAY_MS);
 const whenText = (n) => (n === 0 ? ['今天', 'Today'] : n === 1 ? ['明天', 'Tomorrow'] : [`${n} 天後`, `In ${n} days`]);
+
+// Hualien hospitals: their own websites have online booking (網路掛號) and the clinic queue (看診進度).
+const HL_HOSPITALS = [
+  ['花蓮慈濟醫院', 'Hualien Tzu Chi Hospital', 'https://hlm.tzuchi.com.tw/home/', '038561825'],
+  ['門諾醫院', 'Mennonite Christian Hospital', 'https://www.mch.org.tw/', '038241234'],
+  ['衛福部花蓮醫院', 'Hualien Hospital (MOHW)', 'https://www.hwln.mohw.gov.tw/', ''],
+  ['國軍花蓮總醫院', 'Armed Forces Hualien General Hospital', 'https://805.mnd.gov.tw/', '038260601'],
+];
+const telText = (n) => `${n.slice(0, 2)}-${n.slice(2)}`;
+function hospitalLinks() {
+  return `<section class="dcard">
+      <p class="dcard-t">🏥 ${bi('網路掛號・看診進度', 'Book online · Clinic queue')}</p>
+      <p class="note">在醫院的網站掛號或看叫號進度，掛好後再回來這裡新增。<br><span lang="en">Book or check the queue on the hospital's website, then add the appointment here.</span></p>
+      ${HL_HOSPITALS.map(([zh, en, url, tel]) => `<div class="hosp">
+        <p class="hosp-n">${zh}<span class="en" lang="en">${en}</span></p>
+        <div class="drow">
+          <a class="dbtn ghost" href="${url}" target="_blank" rel="noopener">🌐 ${bi('醫院網站', 'Website')} ↗</a>
+          ${tel ? `<a class="dbtn ghost" href="tel:${tel}">📞 ${bi(telText(tel), 'Call')}</a>` : ''}
+        </div>
+      </div>`).join('')}
+    </section>`;
+}
 
 function renderVisits() {
   const list = getVisits().sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
@@ -368,6 +475,7 @@ function renderVisits() {
       <p class="ferr" id="visit-err" role="alert" hidden></p>
       <button type="button" class="dbtn" data-d="visitAdd">${bi('新增', 'Add')}</button>
     </section>
+    ${hospitalLinks()}
     <p class="note-box">這是自己的紀錄和提醒，不會向醫院掛號。掛號請聯絡醫院。<br><span lang="en">This is your own record and reminder. It does not book with the hospital — contact the hospital to register.</span></p>`);
 }
 
@@ -418,16 +526,17 @@ document.addEventListener('click', (e) => {
     case 'gameLevel': store.set('gameLevel', d.k); newGame(d.k); redraw(); break;
     case 'gameNew': newGame(game ? game.level : 'easy'); redraw(); break;
     case 'medSlot': medDraft.slots = medDraft.slots.includes(d.k) ? medDraft.slots.filter((s) => s !== d.k) : [...medDraft.slots, d.k]; redraw(); break;
+    case 'medMeal': medDraft.meal = d.k; redraw(); break;
     case 'medAdd': {
       const name = medDraft.name.trim();
       if (name.length < 1) { dErr('med-err', '請填藥名。', 'Please enter the name.'); break; }
       if (!medDraft.slots.length) { dErr('med-err', '請選至少一個時間。', 'Choose at least one time.'); break; }
       const slots = MED_SLOTS.map((s) => s[0]).filter((s) => medDraft.slots.includes(s));
-      store.set('meds', [...getMeds(), { id: 'm' + Date.now().toString(36), name, slots }]);
-      medDraft = { name: '', slots: ['am'] };
+      store.set('meds', [...getMeds(), { id: 'm' + Date.now().toString(36), name, slots, meal: medDraft.meal || '' }]);
+      medDraft = { name: '', slots: ['am'], meal: '' };
       showToast(`已新增：${name}\nAdded`); redraw(); break;
     }
-    case 'medTick': { const t = getTaken(); if (t.done[d.k]) delete t.done[d.k]; else t.done[d.k] = Date.now(); store.set('medTaken', t); say(t.done[d.k] ? '已吃藥' : '取消'); redraw(); break; }
+    case 'medTick': { const t = getTaken(); if (t.done[d.k]) delete t.done[d.k]; else t.done[d.k] = Date.now(); store.set('medTaken', t); snapMedLog(); say(t.done[d.k] ? '已吃藥' : '取消'); redraw(); break; }
     case 'medDel': twoTap(el, bi('再按一次，確定刪除', 'Tap again to remove'), () => { store.set('meds', getMeds().filter((m) => m.id !== d.id)); redraw(); }); break;
     case 'visitAdd': {
       const place = visitDraft.place.trim();
