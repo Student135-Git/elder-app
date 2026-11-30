@@ -20,6 +20,8 @@ const NGO_PW_MIN = 8;
 let ngoMode = 'signin';
 let ngoInfo = null;          // { role, ngo_status, org } from the database
 let ngoList = null;          // my published missions
+let ngoInboxList = null;     // 居家 bookings waiting for an NGO (null = not loaded, false = database not upgraded)
+const ngoPeople = {};        // request id → how many volunteers the NGO asks for
 let ngoDraft = null;
 let ngoBusy = false;
 const NGO_UPGRADE_MSG = ['資料庫還沒更新。請先在 Supabase 執行 database/upgrade-2-accounts-ngo.sql。', 'The database needs updating: run database/upgrade-2-accounts-ngo.sql in Supabase first.'];
@@ -231,6 +233,7 @@ function renderNgo() {
   const list = ngoList || [];
   app.innerHTML = `${head}
       <p class="wn-st ${kw.on ? 'ok' : 'bad'}">${kw.on ? `✅ ${B('已連線 KindWorld', 'Connected to KindWorld')}` : `⏳ ${B('KindWorld 還沒連線：活動會先存起來，連線後自動送出。', 'KindWorld is not connected yet: work is saved and sent once it is connected.')}`}</p>
+      ${ngoInboxHTML()}
       ${ngoFormHTML()}
       <h2 class="ride-h">${B(`我發布的活動（${list.length}）`, `My published work (${list.length})`)}</h2>
       ${list.length ? list.map(ngoMissionCard).join('') : `<p class="dempty">${B('還沒有發布活動。', 'Nothing published yet.')}</p>`}
@@ -251,6 +254,8 @@ async function loadNgo() {
     if (s.role === 'ngo' && s.ngo_status === 'approved') {
       const r = await accounts.ngoMine();
       ngoList = r.ok ? r.missions : [];
+      const ib = await accounts.ngoInbox();
+      ngoInboxList = ib.ok ? ib.requests : (ib.error === 'upgrade' ? false : []);
       await sendPending();
     }
   } catch {
@@ -385,7 +390,10 @@ document.addEventListener('click', (e) => {
     case 'mode': ngoMode = d.m; rerender(); break;
     case 'auth': ngoAuth(); break;
     case 'signout': signOut().then(() => { ngoInfo = null; ngoList = null; rerender(); }); break;
-    case 'refresh': ngoInfo = null; ngoList = null; rerender(); break;
+    case 'refresh': ngoInfo = null; ngoList = null; ngoInboxList = null; rerender(); break;
+    case 'people': ngoPeople[d.id] = Math.max(1, Math.min(10, (ngoPeople[d.id] || 1) + Number(d.d))); rerender(); break;
+    case 'accept': ngoDecide(n, Number(d.id), true); break;
+    case 'decline': twoTap(n, B('再按一次，確定無法安排', 'Tap again to decline'), () => ngoDecide(n, Number(d.id), false)); break;
     case 'publish': ngoPublish(); break;
     case 'del': twoTap(n, B('再按一次，確定刪除', 'Tap again to delete'), async () => {
       try {
@@ -403,4 +411,93 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && ['n-name', 'n-pw', 'n-pw2'].includes(e.target.id)) ngoAuth();
 });
 // Leaving the NGO page keeps the form text; a new visit reloads the list.
-window.addEventListener('hashchange', () => { if (currentView() === 'ngo') { readNgoDraft(); } else { ngoInfo = null; ngoList = null; } });
+window.addEventListener('hashchange', () => { if (currentView() === 'ngo') { readNgoDraft(); } else { ngoInfo = null; ngoList = null; ngoInboxList = null; } });
+
+/* ---------- NGO inbox: 居家 bookings (打掃, 陪伴散步) ---------- */
+const REQ_KIND = { clean: ['🧹', '打掃', 'Cleaning', 'Community'], walk: ['🚶', '陪伴散步', 'A walk together', 'Healthcare'] };
+
+function ngoInboxHTML() {
+  if (ngoInboxList === false) return `<p class="note-box">${B('居家預約還不能送到這裡：資料庫要先執行 database/upgrade-3-requests.sql。', 'Live / Reside bookings cannot come here yet: run database/upgrade-3-requests.sql first.')}</p>`;
+  const list = ngoInboxList || [];
+  const waiting = list.filter((r) => r.status === 'pending');
+  const done = list.filter((r) => r.status !== 'pending');
+  return `<h2 class="ride-h">${B(`📥 居家預約（${waiting.length} 個等您確認）`, `📥 Live / Reside bookings (${waiting.length} waiting)`)}</h2>
+    ${waiting.length ? waiting.map(inboxCard).join('') : `<p class="dempty">${B('目前沒有等待確認的預約。', 'No bookings are waiting.')}</p>`}
+    ${done.length ? `<details class="wn-more"><summary>${B(`我處理過的（${done.length}）`, `Handled by me (${done.length})`)}</summary>${done.map(inboxCard).join('')}</details>` : ''}`;
+}
+
+function inboxCard(r) {
+  const k = REQ_KIND[r.kind] || REQ_KIND.clean;
+  const d = r.data || {};
+  const n = ngoPeople[r.id] || (r.kind === 'clean' ? 2 : 1);
+  ngoPeople[r.id] = n;
+  const place = `花蓮縣${d.town || ''}${d.address || ''}`;
+  const status = { approved: ['✅', '已接受，已發布', 'Accepted and published'], rejected: ['❌', '無法安排', 'Declined'], cancelled: ['🚫', '長輩已取消', 'Cancelled by the elder'] }[r.status];
+  return `<section class="dcard inbox ${r.status}">
+      <p class="dcard-t">${k[0]} ${B(k[1], k[2])}</p>
+      <ul class="jfacts">
+        <li><span aria-hidden="true">👤</span><span>${esc(r.requester)}</span></li>
+        <li><span aria-hidden="true">📅</span><span>${esc(d.date || '')}・${esc(d.start || '')}–${esc(d.end || '')}</span></li>
+        <li><span aria-hidden="true">📍</span><span>${esc(place)}</span></li>
+      </ul>
+      <a class="dbtn ghost" href="${addrMap.searchURL(d.lat != null ? `${d.lat},${d.lng}` : place)}" target="_blank" rel="noopener">🗺️ ${B('地圖', 'Map')} ↗</a>
+      ${status ? `<p class="wn-st ${r.status === 'approved' ? 'ok' : 'bad'}">${status[0]} ${B(status[1], status[2])}</p>` : `
+      <div class="drow ngo-people"><span>${B('需要幾位志工', 'Volunteers needed')}</span>
+        <span class="nstep-mini"><button type="button" class="btn-ghost sm" data-ngo="people" data-id="${r.id}" data-d="-1" aria-label="少一位">−</button><strong>${n}</strong><button type="button" class="btn-ghost sm" data-ngo="people" data-id="${r.id}" data-d="1" aria-label="多一位">＋</button></span></div>
+      <button type="button" class="dbtn" data-ngo="accept" data-id="${r.id}">✅ ${B('接受並發布到 KindWorld', 'Accept and publish to KindWorld')}</button>
+      <button type="button" class="btn-ghost danger" data-ngo="decline" data-id="${r.id}">${B('無法安排', 'Decline')}</button>`}
+    </section>`;
+}
+
+// The KindWorld mission for a booking. Only the township goes public; the NGO gives volunteers the address.
+function requestMission(r, id, people) {
+  const k = REQ_KIND[r.kind] || REQ_KIND.clean;
+  const d = r.data;
+  const org = (ngoInfo && ngoInfo.org && ngoInfo.org.orgName) || '';
+  const deadline = new Date(evDay(d.date).getTime());
+  const [h, m] = d.start.split(':').map(Number);
+  deadline.setHours(Math.max(0, h - 3), m, 0, 0); // sign-ups close 3 hours before
+  return {
+    id, title: `${k[1]} ${k[2]}・${d.town}`,
+    description: `幫花蓮縣${d.town}的長輩${k[1]}。${d.date} ${d.start}–${d.end}。詳細地址由 ${org} 告訴報名的志工。\n${k[2]} for an elder in ${d.town}, Hualien, on ${d.date}, ${d.start}–${d.end}. ${org} gives volunteers the address.`,
+    location: `花蓮縣${d.town}`, city: d.town,
+    date: d.date, startTime: d.start, endTime: d.end, hours: Number(d.hours) || 1,
+    participants: `0/${people}`, maxParticipants: people, minParticipants: 1, currentParticipants: 0,
+    category: k[3], difficulty: 'Easy', image: '', joined: false,
+    region: 'EA', country: 'Taiwan', language: 'zh-TW', registrationDeadline: deadline.toISOString(),
+  };
+}
+
+async function ngoDecide(btn, id, approve) {
+  if (ngoBusy) return;
+  const r = (ngoInboxList || []).find((x) => x.id === id);
+  if (!r) return;
+  ngoBusy = true; btn.disabled = true;
+  try {
+    const docId = Date.now();
+    const res = approve
+      ? await accounts.ngoDecide(id, true, docId, requestMission(r, docId, ngoPeople[id] || 1))
+      : await accounts.ngoDecide(id, false);
+    if (!res.ok) {
+      if (res.error === 'not_pending') showToast('這個預約已經處理或取消了\nThis booking was already handled or cancelled');
+      else if (res.error === 'signed_out') { await signOut(); rerender(); return; }
+      else showToast('無法處理，請稍後再試\nCould not do it. Please try again.');
+    } else if (approve) {
+      const row = { doc_id: String(docId), data: res.data, kw_synced: false };
+      if (kw.on) {
+        try { await kw.saveMission(row.doc_id, row.data); await accounts.ngoSynced(row.doc_id); row.kw_synced = true; } catch { /* sent later */ }
+      }
+      ngoList = [row, ...(ngoList || [])];
+      showToast(row.kw_synced ? '已接受，已發布到 KindWorld\nAccepted and published to KindWorld' : '已接受；KindWorld 連線後會發布\nAccepted; published when KindWorld is connected');
+      say('已接受');
+    } else { showToast('已回覆：無法安排\nDeclined'); }
+    const ib = await accounts.ngoInbox();
+    if (ib.ok) ngoInboxList = ib.requests;
+    rerender();
+  } catch {
+    showToast('無法連線，請稍後再試\nCould not connect');
+  } finally {
+    ngoBusy = false;
+    if (btn.isConnected) btn.disabled = false;
+  }
+}

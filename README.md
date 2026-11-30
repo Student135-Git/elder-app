@@ -58,7 +58,7 @@ From a friend's project "Hualien Events & Reminders", rebuilt in this app's styl
   - profile sync: volunteer points and hours follow the account to another phone;
   - **NGO accounts** (`#ngo`, `account.js`): an organisation applies with name, email, phone; it stays *pending* until you approve it. Approved NGOs publish volunteer work, saved in `ngo_missions` in KindWorld's mission format (`organizer` / `organizerId` come from the approved account) and sent to KindWorld's `missions` table when `KINDWORLD` in `config.js` is filled in. The work shows only in KindWorld, not in 生活助手.
   - Approve NGOs in the SQL Editor: `select * from ngo_requests;` then `select ngo_approve('帳號名稱');` (or `select ngo_approve('帳號名稱', false);` to reject). The app's public key cannot call these.
-  - Tested in PGlite (Postgres 17 in Node) with 28 checks; the app flows were tested against `mock.js`.
+  - Tested in PGlite (Postgres 17 in Node) with 27 checks; the app flows were tested against `mock.js`.
 
 ### Look and checks
 

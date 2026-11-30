@@ -1259,3 +1259,13 @@ main { overflow-x: clip; }
 .pw-eye[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 10%, transparent); }
 .ngo-m .wn-st { margin: 0; }
 textarea.in { min-height: 6rem; resize: vertical; line-height: 1.5; }
+
+/* 居家 bookings → NGO inbox */
+.req-st { margin: 0; font-weight: 800; }
+.req-approved { border: 2px solid #2E9E5B; }
+.req-rejected, .req-cancelled { opacity: .8; }
+.ngo-people { align-items: center; }
+.nstep-mini { display: inline-flex; align-items: center; gap: .6rem; }
+.nstep-mini strong { min-width: 1.6rem; text-align: center; font-size: 1.3rem; }
+.nstep-mini .btn-ghost { min-width: 2.8rem; min-height: 2.8rem; font-size: 1.3rem; }
+.dcard.inbox.pending { border: 2px solid var(--c); }

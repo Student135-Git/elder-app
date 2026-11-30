@@ -57,6 +57,12 @@ const accounts = (() => {
     ngoMine: () => withToken('ngo_my_missions'),
     ngoDelete: (docId) => withToken('ngo_delete_mission', { p_doc_id: String(docId) }),
     ngoSynced: (docId) => withToken('ngo_mark_synced', { p_doc_id: String(docId) }),
+    // 居家 bookings → NGO inbox (needs database/upgrade-3-requests.sql)
+    requestCreate: (kind, data) => withToken('elder_request_create', { p_kind: kind, p_data: data }),
+    myRequests: () => withToken('elder_my_requests'),
+    requestCancel: (id) => withToken('elder_request_cancel', { p_id: id }),
+    ngoInbox: () => withToken('ngo_inbox'),
+    ngoDecide: (id, approve, docId, mission, note) => withToken('ngo_request_decide', { p_id: id, p_approve: approve, p_doc_id: docId == null ? null : String(docId), p_mission: mission || null, p_note: note || null }),
     // Names and dates only (no passwords) — for checking who has signed up.
     list: () => call('/elder_accounts_list?select=name,created_at,last_login'),
   };

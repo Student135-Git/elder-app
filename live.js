@@ -84,9 +84,11 @@ function renderLive() {
       ${row(AID_ITEMS[0].svg, '租輔具', 'Rent assistive devices', '助行器、拐杖、高腳椅…', '#home-aids')}
     </ul>
     <div class="vwrap">${rulesNote(false)}</div>
-    ${booked.length ? `<div class="vwrap live-booked"><h2 class="vh">${B('我的預約', 'My bookings')}</h2>${booked.map(giveCard).join('')}</div>` : ''}
+    <div class="vwrap live-booked" id="live-reqs" hidden></div>
+    ${booked.length ? `<div class="vwrap live-booked"><h2 class="vh">${B(u && accounts.token() ? '其他預約' : '我的預約', u && accounts.token() ? 'Other bookings' : 'My bookings')}</h2>${booked.map(giveCard).join('')}</div>` : ''}
     <div class="vwrap"><button type="button" class="btn-ghost sm live-privacy" data-live="privacy">${B('資料和位置設定', 'Data and location settings')}</button></div>`;
   titleEl.focus({ preventScroll: true });
+  if (u && accounts.on && accounts.token()) loadMyRequests();
 }
 
 /* ---------- booking: (sign in) → address → day and time → 同意 → 確認 ---------- */
@@ -248,7 +250,7 @@ function renderBook(kind) {
           <p class="live-en" lang="en">${d ? d.en : booking.date}, ${timeText(slot)}</p>
           <p class="vnote big">📍 花蓮縣${booking.town} ${dEsc(booking.address)} <span lang="en">${cityLabel(booking.town, 'en')}</span></p>
         </section>
-        ${shareNote()}
+        ${booking.viaNgo ? `<p class="note-box">${B('已送給 NGO。NGO 確認以後，會安排志工；您可以在「居家 → 我的預約」看狀態。', 'Sent to the NGO. After the NGO accepts, it finds a volunteer. See the status in Live / Reside → My bookings.')}</p>` : shareNote()}
         <a class="btn-primary" href="#home">${B('回到居家', 'Back to Live / Reside')}</a>
       </div>`;
     return;
@@ -265,6 +267,25 @@ async function confirmBooking(btn) {
   const slot = s.slots.find((x) => x[0] === booking.slot);
   if (!slot || !booking.date) return;
   bookSaving = true;
+  if (s.login && accounts.on && accounts.token()) {
+    let res;
+    try {
+      res = await accounts.requestCreate(kind, {
+        date: booking.date, start: slot[0], end: slot[1], hours: hoursOf(slot),
+        town: booking.town, address: booking.address, lat: booking.lat ?? null, lng: booking.lng ?? null,
+      });
+    } catch { res = { ok: false, error: 'net' }; }
+    if (res.ok) {
+      bookSaving = false;
+      booking = { ...booking, step: 'done', viaNgo: true };
+      renderBook(kind); window.scrollTo(0, 0); say('已送出預約，等 NGO 確認');
+      return;
+    }
+    if (res.error === 'signed_out') { bookSaving = false; await signOut(); rerender(); return; }
+    if (res.error === 'too_many') { bookSaving = false; showToast('已經有 5 個預約在等確認\nYou already have 5 bookings waiting'); return; }
+    if (res.error !== 'upgrade') { bookSaving = false; showToast('無法送出，請稍後再試\nCould not send. Please try again.'); return; }
+    // 'upgrade': the database has no NGO inbox yet — save it the old way below.
+  }
   const item = AID_ITEMS.find((a) => a.id === booking.item);
   const now = Date.now();
   const job = {
@@ -464,4 +485,56 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('[data-consent-terms]')) return;
   document.querySelector('.consent-back')?.remove();
   document.body.classList.remove('sheet-open');
+});
+
+/* ---------- 我的預約: status of 打掃 / 陪伴散步 requests (NGO inbox) ---------- */
+const REQ_STATUS = {
+  pending: ['⏳', '等待 NGO 確認', 'Waiting for the NGO'],
+  approved: ['✅', 'NGO 已接受', 'Accepted by the NGO'],
+  rejected: ['❌', 'NGO 無法安排', 'The NGO cannot do it'],
+  cancelled: ['🚫', '已取消', 'Cancelled'],
+};
+
+function reqCard(r) {
+  const svc = SERVICES[r.kind] || SERVICES.clean;
+  const d = r.data || {};
+  const st = REQ_STATUS[r.status] || REQ_STATUS.pending;
+  const tel = (r.ngo_phone || '').replace(/[^0-9+]/g, '');
+  return `<article class="vcard req req-${r.status}">
+      <p class="req-st">${st[0]} ${B(st[1], st[2])}</p>
+      <p class="live-big">${svc.icon} ${B(svc.zh, svc.en)}</p>
+      <ul class="jfacts">
+        <li><span aria-hidden="true">📅</span>${B(`${fmtDate(dateEnd(d.date), 'zh')}・${d.start}–${d.end}`, `${fmtDate(dateEnd(d.date), 'en')} · ${d.start}–${d.end}`)}</li>
+        <li><span aria-hidden="true">📍</span><span>花蓮縣${esc(d.town || '')} ${esc(d.address || '')}</span></li>
+        ${r.ngo_name ? `<li><span aria-hidden="true">🏢</span><span>${esc(r.ngo_name)}</span></li>` : ''}
+        ${r.ngo_note ? `<li><span aria-hidden="true">💬</span><span>${esc(r.ngo_note)}</span></li>` : ''}
+      </ul>
+      ${r.status === 'approved' && tel ? `<a class="btn-ghost" href="tel:${tel}">📞 ${B(`打給 NGO ${esc(r.ngo_phone)}`, 'Call the NGO')}</a>` : ''}
+      ${r.status === 'pending' ? `<button type="button" class="btn-ghost danger" data-live="cancelreq" data-id="${r.id}">${B('取消預約', 'Cancel the booking')}</button>` : ''}
+    </article>`;
+}
+
+async function loadMyRequests() {
+  let res;
+  try { res = await accounts.myRequests(); } catch { return; }
+  const box = document.getElementById('live-reqs');
+  if (!box || !res.ok) return;
+  const today = ymd(Date.now());
+  const list = (res.requests || []).filter((r) => (r.data && r.data.date >= today) || r.status === 'pending');
+  if (!list.length) return;
+  box.innerHTML = `<h2 class="vh">${B('我的預約', 'My bookings')}</h2>${list.map(reqCard).join('')}`;
+  box.hidden = false;
+}
+
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-live="cancelreq"]');
+  if (!el) return;
+  twoTap(el, B('再按一次，確定取消', 'Tap again to cancel'), async () => {
+    try {
+      const r = await accounts.requestCancel(Number(el.dataset.id));
+      if (!r.ok) { showToast('NGO 已經處理了，請打電話給 NGO\nThe NGO already handled it — please call them'); }
+      else { showToast('已取消預約\nBooking cancelled'); say('已取消預約'); }
+    } catch { showToast('無法連線，請稍後再試\nCould not connect'); }
+    loadMyRequests();
+  });
 });
