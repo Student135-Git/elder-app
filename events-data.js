@@ -4,29 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-05";
+let EVENTS_UPDATED = "2026-12-06";
 let HL_EVENTS = [
- {
-  "id": "ht-1123",
-  "source": "花蓮旅遊網",
-  "area": "秀林鄉",
-  "start": "2026-12-05",
-  "end": "2026-12-05",
-  "url": "https://hualien.travel/zh-tw/event/1123",
-  "organizer": "內政部國家公園署太魯閣國家公園管理處",
-  "zh": {
-   "kind": "音樂",
-   "title": "2026 太魯閣峽谷藝術音樂季",
-   "when": "2026/12/5",
-   "place": "富世291號（太魯閣臺地）"
-  },
-  "en": {
-   "kind": "Music",
-   "title": "2026 太魯閣峽谷藝術音樂季",
-   "when": "Dec 5, 2026",
-   "place": "Xiulin, Hualien"
-  }
- },
  {
   "id": "ht-168",
   "source": "花蓮旅遊網",
