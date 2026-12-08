@@ -4,7 +4,7 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-06";
+let EVENTS_UPDATED = "2026-12-08";
 let HL_EVENTS = [
  {
   "id": "ht-168",
@@ -340,6 +340,27 @@ let HL_EVENTS = [
    "title": "2026 Hualien Arts Festival: Singalong Hualien",
    "when": "Dec 19, 2026",
    "place": "Hualien County Zhongzheng Stadium"
+  }
+ },
+ {
+  "id": "moc-6b168a1226b3245efc75391a",
+  "source": "文化部",
+  "area": "吉安鄉",
+  "start": "2026-12-19",
+  "end": "2027-01-17",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "運動",
+   "title": "2026洄瀾美展",
+   "when": "2026/12/19 – 2027/1/17",
+   "place": "花蓮縣運動休閒園區A棟"
+  },
+  "en": {
+   "kind": "Sports",
+   "title": "2026洄瀾美展",
+   "when": "Dec 19, 2026 – Jan 17, 2027",
+   "place": "Ji'an, Hualien"
   }
  },
  {
