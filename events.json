@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "sources": [
   "https://hualien.travel/zh-tw/events/",
   "https://cloud.culture.tw (文化部)",
@@ -46,6 +46,27 @@
     "place": "Hualien Visitor Center (Yanliao)",
     "title": "2026 East Coast Mini Trips",
     "when": "Jan 1 – Dec 15, 2026"
+   }
+  },
+  {
+   "id": "ht-960",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-06-26",
+   "end": "2026-12-16",
+   "url": "https://hualien.travel/zh-tw/event/960",
+   "organizer": "花蓮縣政府民政處",
+   "zh": {
+    "kind": "節慶",
+    "title": "2026 花蓮購物節",
+    "when": "2026/6/26 – 12/16",
+    "place": "花蓮縣特約店家"
+   },
+   "en": {
+    "kind": "Festival",
+    "title": "2026 花蓮購物節",
+    "when": "Jun 26 – Dec 16, 2026",
+    "place": "Hualien City, Hualien"
    }
   },
   {
@@ -301,24 +322,24 @@
    }
   },
   {
-   "id": "walk-winter-2026",
-   "source": "curated",
+   "id": "ht-1178",
+   "source": "花蓮旅遊網",
    "area": "花蓮市",
    "start": "2026-12-13",
    "end": "2026-12-13",
-   "url": "https://culture-tourism.hualien.gov.tw/activity_dt.php?id=109",
-   "organizer": "",
+   "url": "https://hualien.travel/zh-tw/event/1178",
+   "organizer": "花蓮市公所、花蓮市民代表會",
    "zh": {
     "kind": "運動",
-    "place": "花蓮市太平洋公園曙光廣場（沙灘排球場前綠地）",
-    "title": "2026冬季 愛花蓮 山海漫步走",
-    "when": "2026/12/13 14:00–17:00"
+    "title": "2026 冬季愛花蓮・山海漫步走",
+    "when": "2026/12/13（14:00－17:00）",
+    "place": "太平洋公園曙光廣場（沙灘排球場前綠地）"
    },
    "en": {
     "kind": "Sports",
-    "place": "Pacific Park Dawn Plaza, Hualien City (green by the beach volleyball courts)",
     "title": "2026 Winter Love Hualien Mountain & Sea Walk",
-    "when": "Dec 13, 2026, 2:00 – 5:00 PM"
+    "when": "Dec 13, 2026",
+    "place": "Pacific Park Dawn Plaza, Hualien City (green by the beach volleyball courts)"
    }
   },
   {
@@ -382,6 +403,27 @@
     "title": "山海農村派對｜農村集章・漫遊花蓮",
     "when": "Dec 26, 2026",
     "place": "Guangfu, Hualien"
+   }
+  },
+  {
+   "id": "ht-1177",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "url": "https://hualien.travel/zh-tw/event/1177",
+   "organizer": "花蓮縣政府",
+   "zh": {
+    "kind": "音樂",
+    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
+    "when": "2026/12/31 – 2027/1/1（20:00－00:30）",
+    "place": "東大門廣場"
+   },
+   "en": {
+    "kind": "Music",
+    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
+    "when": "Dec 31, 2026 – Jan 1, 2027",
+    "place": "Hualien City, Hualien"
    }
   }
  ]
