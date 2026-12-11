@@ -4,7 +4,7 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-10";
+let EVENTS_UPDATED = "2026-12-11";
 let HL_EVENTS = [
  {
   "id": "ht-168",
@@ -25,6 +25,27 @@ let HL_EVENTS = [
    "title": "2026 Taroko Tribal Concert Series",
    "when": "Apr 25 – Dec 12, 2026",
    "place": "Taroko Terrace"
+  }
+ },
+ {
+  "id": "ht-1126",
+  "source": "花蓮旅遊網",
+  "area": "鳳林鎮",
+  "start": "2026-12-11",
+  "end": "2026-12-12",
+  "url": "https://hualien.travel/zh-tw/event/1126",
+  "organizer": "農業部林業及自然保育署花蓮分署",
+  "zh": {
+   "kind": "節慶",
+   "title": "森坂藝術節－林間有戲",
+   "when": "2026/12/11 – 12/12（12/11 工作坊、12/12 主活動）",
+   "place": "林田山林業文化園區"
+  },
+  "en": {
+   "kind": "Festival",
+   "title": "森坂藝術節－林間有戲",
+   "when": "Dec 11 – Dec 12, 2026",
+   "place": "Fenglin, Hualien"
   }
  },
  {
@@ -193,27 +214,6 @@ let HL_EVENTS = [
    "title": "2026 Liyu Lake Waterfront Light Festival",
    "when": "Nov 28, 2026 – Jan 31, 2027",
    "place": "Liyu Lake"
-  }
- },
- {
-  "id": "ht-1126",
-  "source": "花蓮旅遊網",
-  "area": "鳳林鎮",
-  "start": "2026-12-11",
-  "end": "2026-12-12",
-  "url": "https://hualien.travel/zh-tw/event/1126",
-  "organizer": "農業部林業及自然保育署花蓮分署",
-  "zh": {
-   "kind": "節慶",
-   "title": "森坂藝術節－林間有戲",
-   "when": "2026/12/11 – 12/12（12/11 工作坊、12/12 主活動）",
-   "place": "林田山林業文化園區"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "森坂藝術節－林間有戲",
-   "when": "Dec 11 – Dec 12, 2026",
-   "place": "Fenglin, Hualien"
   }
  },
  {
