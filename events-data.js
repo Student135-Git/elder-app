@@ -4,7 +4,7 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-11";
+let EVENTS_UPDATED = "2026-12-12";
 let HL_EVENTS = [
  {
   "id": "ht-168",
@@ -46,6 +46,27 @@ let HL_EVENTS = [
    "title": "森坂藝術節－林間有戲",
    "when": "Dec 11 – Dec 12, 2026",
    "place": "Fenglin, Hualien"
+  }
+ },
+ {
+  "id": "hualien-christmas-2026-guangfu-fuli",
+  "source": "curated",
+  "area": "光復鄉",
+  "start": "2026-12-12",
+  "end": "2026-12-13",
+  "url": "https://hualiennow.tw/event/hualien-christmas-2026-guangfu-fuli",
+  "organizer": "",
+  "zh": {
+   "kind": "市集",
+   "place": "光復：天主教會大馬堂區聖保祿歸化堂；富里：富里車站站前藝文公園",
+   "title": "2026 花蓮幸福聖誕城「山海共響・聖誕尋禮」光復・富里聖誕市集",
+   "when": "2026/12/12 – 12/13"
+  },
+  "en": {
+   "kind": "Market",
+   "place": "Guangfu: St. Paul Catholic Church; Fuli: Fuli Station Arts Park",
+   "title": "2026 Hualien Christmas City: Guangfu & Fuli Christmas Market",
+   "when": "Dec 12 – Dec 13, 2026"
   }
  },
  {
@@ -214,27 +235,6 @@ let HL_EVENTS = [
    "title": "2026 Liyu Lake Waterfront Light Festival",
    "when": "Nov 28, 2026 – Jan 31, 2027",
    "place": "Liyu Lake"
-  }
- },
- {
-  "id": "hualien-christmas-2026-guangfu-fuli",
-  "source": "curated",
-  "area": "光復鄉",
-  "start": "2026-12-12",
-  "end": "2026-12-13",
-  "url": "https://hualiennow.tw/event/hualien-christmas-2026-guangfu-fuli",
-  "organizer": "",
-  "zh": {
-   "kind": "市集",
-   "place": "光復：天主教會大馬堂區聖保祿歸化堂；富里：富里車站站前藝文公園",
-   "title": "2026 花蓮幸福聖誕城「山海共響・聖誕尋禮」光復・富里聖誕市集",
-   "when": "2026/12/12 – 12/13"
-  },
-  "en": {
-   "kind": "Market",
-   "place": "Guangfu: St. Paul Catholic Church; Fuli: Fuli Station Arts Park",
-   "title": "2026 Hualien Christmas City: Guangfu & Fuli Christmas Market",
-   "when": "Dec 12 – Dec 13, 2026"
   }
  },
  {
