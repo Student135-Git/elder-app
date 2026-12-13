@@ -4,48 +4,27 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-12";
+let EVENTS_UPDATED = "2026-12-13";
 let HL_EVENTS = [
  {
-  "id": "ht-168",
+  "id": "ht-1178",
   "source": "花蓮旅遊網",
-  "area": "秀林鄉",
-  "start": "2026-04-25",
-  "end": "2026-12-12",
-  "url": "https://hualien.travel/zh-tw/event/168",
-  "organizer": "",
+  "area": "花蓮市",
+  "start": "2026-12-13",
+  "end": "2026-12-13",
+  "url": "https://hualien.travel/zh-tw/event/1178",
+  "organizer": "花蓮市公所、花蓮市民代表會",
   "zh": {
-   "kind": "音樂",
-   "title": "2026 太魯閣部落音樂會系列活動",
-   "when": "2026/4/25 – 12/12（10:00－15:30）",
-   "place": "太魯閣臺地"
+   "kind": "運動",
+   "title": "2026 冬季愛花蓮・山海漫步走",
+   "when": "2026/12/13（14:00－17:00）",
+   "place": "太平洋公園曙光廣場（沙灘排球場前綠地）"
   },
   "en": {
-   "kind": "Music",
-   "title": "2026 Taroko Tribal Concert Series",
-   "when": "Apr 25 – Dec 12, 2026",
-   "place": "Taroko Terrace"
-  }
- },
- {
-  "id": "ht-1126",
-  "source": "花蓮旅遊網",
-  "area": "鳳林鎮",
-  "start": "2026-12-11",
-  "end": "2026-12-12",
-  "url": "https://hualien.travel/zh-tw/event/1126",
-  "organizer": "農業部林業及自然保育署花蓮分署",
-  "zh": {
-   "kind": "節慶",
-   "title": "森坂藝術節－林間有戲",
-   "when": "2026/12/11 – 12/12（12/11 工作坊、12/12 主活動）",
-   "place": "林田山林業文化園區"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "森坂藝術節－林間有戲",
-   "when": "Dec 11 – Dec 12, 2026",
-   "place": "Fenglin, Hualien"
+   "kind": "Sports",
+   "title": "2026 Winter Love Hualien Mountain & Sea Walk",
+   "when": "Dec 13, 2026",
+   "place": "Pacific Park Dawn Plaza, Hualien City (green by the beach volleyball courts)"
   }
  },
  {
@@ -133,6 +112,48 @@ let HL_EVENTS = [
   }
  },
  {
+  "id": "moc-6aa6541f26b324165c32e3d0",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-09-13",
+  "end": "2026-12-31",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "節慶",
+   "title": "2026太平洋左岸藝術季",
+   "when": "2026/9/13 – 12/31",
+   "place": "花蓮市"
+  },
+  "en": {
+   "kind": "Festival",
+   "title": "2026太平洋左岸藝術季",
+   "when": "Sep 13 – Dec 31, 2026",
+   "place": "Hualien City, Hualien"
+  }
+ },
+ {
+  "id": "moc-69ba56f426b3242a48a9dc4d",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-03-14",
+  "end": "2026-12-31",
+  "url": "https://www.facebook.com/share/p/1BhThkzGAU/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "展覽",
+   "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
+   "when": "2026/3/14 – 12/31",
+   "place": "花蓮縣十三鄉鎮圖書館"
+  },
+  "en": {
+   "kind": "Exhibition",
+   "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
+   "when": "Mar 14 – Dec 31, 2026",
+   "place": "Hualien City, Hualien"
+  }
+ },
+ {
   "id": "ht-16",
   "source": "花蓮旅遊網",
   "area": null,
@@ -175,45 +196,87 @@ let HL_EVENTS = [
   }
  },
  {
-  "id": "stone-poetics-exhibit-2026",
-  "source": "curated",
+  "id": "moc-6aeaf13f26b3245efc753784",
+  "source": "文化部",
   "area": "花蓮市",
   "start": "2026-10-31",
   "end": "2027-01-24",
-  "url": "https://hualiennow.tw/event/stone-poetics-exhibit-2026",
-  "organizer": "",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
   "zh": {
    "kind": "展覽",
-   "place": "花蓮美術館A B D展廳",
-   "title": "「石的詩意：地底、表層與回聲」2026花蓮國際石雕藝術季",
-   "when": "2026/10/31 – 2027/1/24"
+   "title": "「青年石雕創作營成果展」2026花蓮國際石雕藝術季",
+   "when": "2026/10/31 – 2027/1/24",
+   "place": "花蓮美術館C展廳"
   },
   "en": {
    "kind": "Exhibition",
-   "place": "Hualien Art Museum, Halls A, B & D",
-   "title": "The Poetics of Stone: Underground, Surface and Echo",
-   "when": "Oct 31, 2026 – Jan 24, 2027"
+   "title": "「青年石雕創作營成果展」2026花蓮國際石雕藝術季",
+   "when": "Oct 31, 2026 – Jan 24, 2027",
+   "place": "Hualien City, Hualien"
   }
  },
  {
-  "id": "stone-sculpture-exhibit-co-becoming-2026",
-  "source": "curated",
+  "id": "moc-6ae1b49026b3245efc753733",
+  "source": "文化部",
   "area": "花蓮市",
   "start": "2026-10-31",
   "end": "2027-01-24",
-  "url": "https://hualiennow.tw/event/stone-sculpture-exhibit-co-becoming-2026",
-  "organizer": "",
+  "url": "https://forms.gle/fmxDLs8X6L6JSKtU6",
+  "organizer": "花蓮縣文化局",
   "zh": {
    "kind": "展覽",
-   "place": "花蓮縣石雕博物館",
-   "title": "2026花蓮國際石雕藝術季主題特展《化生 Co-Becoming》",
-   "when": "2026/10/31 – 2027/1/24"
+   "title": "「石的詩意：地底、表層與回聲」2026花蓮國際石雕藝術季藝術洄家",
+   "when": "2026/10/31 – 2027/1/24",
+   "place": "花蓮美術館A B D展廳"
   },
   "en": {
    "kind": "Exhibition",
-   "place": "Hualien Stone Sculpture Museum",
+   "title": "The Poetics of Stone: Underground, Surface and Echo",
+   "when": "Oct 31, 2026 – Jan 24, 2027",
+   "place": "Hualien Art Museum, Halls A, B & D"
+  }
+ },
+ {
+  "id": "moc-6aeaf13f26b3245efc753785",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-10-31",
+  "end": "2027-01-24",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "展覽",
+   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
+   "when": "2026/10/31 – 2027/1/24",
+   "place": "花蓮縣石雕博物館(第二企劃室)"
+  },
+  "en": {
+   "kind": "Exhibition",
+   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
+   "when": "Oct 31, 2026 – Jan 24, 2027",
+   "place": "Hualien City, Hualien"
+  }
+ },
+ {
+  "id": "moc-6aeaf13f26b3245efc753786",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-10-31",
+  "end": "2027-01-24",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "展覽",
+   "title": "2026花蓮國際石雕藝術季主題特展《化生 Co-Becoming》",
+   "when": "2026/10/31 – 2027/1/24",
+   "place": "花蓮縣石雕博物館(大廳、第一企劃室)"
+  },
+  "en": {
+   "kind": "Exhibition",
    "title": "Stone Sculpture Festival Theme Exhibition: Co-Becoming",
-   "when": "Oct 31, 2026 – Jan 24, 2027"
+   "when": "Oct 31, 2026 – Jan 24, 2027",
+   "place": "Hualien Stone Sculpture Museum"
   }
  },
  {
@@ -238,45 +301,45 @@ let HL_EVENTS = [
   }
  },
  {
-  "id": "ht-1178",
-  "source": "花蓮旅遊網",
-  "area": "花蓮市",
-  "start": "2026-12-13",
-  "end": "2026-12-13",
-  "url": "https://hualien.travel/zh-tw/event/1178",
-  "organizer": "花蓮市公所、花蓮市民代表會",
-  "zh": {
-   "kind": "運動",
-   "title": "2026 冬季愛花蓮・山海漫步走",
-   "when": "2026/12/13（14:00－17:00）",
-   "place": "太平洋公園曙光廣場（沙灘排球場前綠地）"
-  },
-  "en": {
-   "kind": "Sports",
-   "title": "2026 Winter Love Hualien Mountain & Sea Walk",
-   "when": "Dec 13, 2026",
-   "place": "Pacific Park Dawn Plaza, Hualien City (green by the beach volleyball courts)"
-  }
- },
- {
-  "id": "hualien-arts-festival-singalong-2026",
-  "source": "curated",
+  "id": "moc-6b1bdaf326b3246558cc50f6",
+  "source": "文化部",
   "area": "花蓮市",
   "start": "2026-12-19",
   "end": "2026-12-19",
-  "url": "https://hualiennow.tw/event/hualien-arts-festival-singalong-2026",
-  "organizer": "",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
+  "zh": {
+   "kind": "節慶",
+   "title": "2026花蓮國際石雕藝術季主題展《化生》｜專場導覽",
+   "when": "2026/12/19",
+   "place": "花蓮縣石雕博物館"
+  },
+  "en": {
+   "kind": "Festival",
+   "title": "2026花蓮國際石雕藝術季主題展《化生》｜專場導覽",
+   "when": "Dec 19, 2026",
+   "place": "Hualien City, Hualien"
+  }
+ },
+ {
+  "id": "moc-6aec434c26b3245efc753791",
+  "source": "文化部",
+  "area": "花蓮市",
+  "start": "2026-12-19",
+  "end": "2026-12-19",
+  "url": "https://www.hccc.gov.tw/",
+  "organizer": "花蓮縣文化局",
   "zh": {
    "kind": "音樂",
-   "place": "花蓮縣立中正體育館",
-   "title": "2026洄瀾藝術節 夢回心聲・唱響洄瀾",
-   "when": "2026/12/19 14:00"
+   "title": "2026洄瀾藝術節  夢回心聲・唱響洄瀾",
+   "when": "2026/12/19",
+   "place": "花蓮縣立中正體育館"
   },
   "en": {
    "kind": "Music",
-   "place": "Hualien County Zhongzheng Stadium",
    "title": "2026 Hualien Arts Festival: Singalong Hualien",
-   "when": "Dec 19, 2026, 2:00 PM"
+   "when": "Dec 19, 2026",
+   "place": "Hualien County Zhongzheng Stadium"
   }
  },
  {
