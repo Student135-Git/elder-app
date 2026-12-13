@@ -239,8 +239,3 @@ const addrMap = (() => {
   return { mount, searchURL, full };
 })();
 
-// Directions to a job for the volunteer (exact pin when we have one).
-function navURL(s) {
-  const dest = s.lat != null ? `${s.lat},${s.lng}` : addrMap.full(s.city, s.address);
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(dest)}`;
-}

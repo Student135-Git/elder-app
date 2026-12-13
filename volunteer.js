@@ -101,21 +101,11 @@ function me() {
   const u = n ? getUsers()[n] : null;
   return u ? { name: n, ...u } : null;
 }
-function updateMe(fn) {
-  const n = sessionName();
-  const us = getUsers();
-  if (!n || !us[n]) return;
-  fn(us[n]);
-  us[n].saved = Date.now();
-  saveUsers(us);
-}
-
 function fmtDate(ts, lang) {
   try { return new Intl.DateTimeFormat(lang === 'en' ? 'en' : 'zh-TW', { month: 'short', day: 'numeric' }).format(new Date(ts)); }
   catch { return new Date(ts).toLocaleDateString(); }
 }
 const cityLabel = (zh, lang = vlang) => { const c = HL_TOWNS.find((x) => x[0] === zh); return c ? (lang === 'en' ? c[1] : c[0]) : zh; };
-const isTown = (zh) => HL_TOWNS.some((x) => x[0] === zh);
 function purgeExpired() {
   const js = getJobs();
   const keep = js.filter((j) => j.expires > Date.now());
