@@ -231,6 +231,16 @@ function renderBook(kind) {
     if (wrap) wrap.insertAdjacentHTML('afterbegin', `<p class="note-box">${B(`預約${s.zh}要先登入。沒有帳號？按「建立帳號」。`, `Sign in to book ${s.en.toLowerCase()}. No account? Tap “Create account”.`)}</p>`);
     return;
   }
+  // An NGO account handles bookings; it cannot make one (the database refuses it too).
+  if (s.login && vget('tc_role', 'elder') === 'ngo') {
+    app.innerHTML = `${head}
+      <div class="vwrap">
+        <p class="note-box">${B(`您現在用 NGO 帳號「${esc(sessionName())}」登入。NGO 帳號不能預約${s.zh}。請登出，再用長輩或家人的帳號預約。`, `You are signed in with the NGO account "${esc(sessionName())}". NGO accounts cannot book ${s.en.toLowerCase()}. Sign out, then book with an elder's or family account.`)}</p>
+        <a class="btn-primary" href="#ngo">🏢 ${B('到 NGO 收件匣', 'Go to the NGO inbox')}</a>
+        <button type="button" class="btn-ghost" data-v="signout">${B('登出', 'Sign out')}</button>
+      </div>`;
+    return;
+  }
 
   if (booking.step === 'idle') {
     const a = getMyAddr();
