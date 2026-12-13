@@ -604,9 +604,6 @@ function parentOf(view) {
   if (view.startsWith('go-')) return '#transport';
   if (view.startsWith('body-')) return '#body';
   if (view.startsWith('med-')) return '#medicine';
-  if (view === 'give' || view === 'vol') return '#home';
-  if (view === 'give-new' || view === 'give-done') return '#give';
-  if (view.startsWith('vol-')) return '#vol'; // my jobs, profile, badges, rewards, leaderboard, certificates
   return '';
 }
 
@@ -627,16 +624,6 @@ function renderView() {
   else if (view === 'account') renderAccount();
   else if (view === 'ngo') renderNgo();
   else if (DAILY_PAGES[view]) DAILY_PAGES[view]();
-  else if (view === 'give') renderGive();
-  else if (view === 'give-new') renderGiveNew();
-  else if (view === 'give-done') renderGiveDone();
-  else if (view === 'vol') renderVol();
-  else if (view === 'vol-mine') renderMine();
-  else if (view === 'vol-me') renderProfile();
-  else if (view === 'vol-badges') renderBadges();
-  else if (view === 'vol-shop') renderRewards();
-  else if (view === 'vol-rank') renderRank();
-  else if (view === 'vol-cert') renderCerts();
   else if (view === 'home') renderLive();
   else if (/^home-(clean|walk|rent)$/.test(view)) renderBook(view.slice(5));
   else if (view === 'home-aids') renderAids();

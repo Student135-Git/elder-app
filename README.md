@@ -100,27 +100,18 @@ From a friend's project 「樂・花蓮銀髮健康生活」, rebuilt in this ap
 { id: 'towel', tab: 'bathroom', icon: '🛁', zh: '毛巾', en: 'Towel', price: 120, essential: false, keywords: '浴巾' }
 ```
 
-### 住 Live / Reside — volunteer matching (Tzu Chi–inspired theme)
+### 住 Live / Reside — township picker, map and KindWorld (`volunteer.js`, `live.js`, `account.js`)
 
-- **我需要志工 (elder side):** big-text form: job type (cooking / cleaning / neighbourhood walk), description, Hualien township + address, start time, hours, 1–6 people (− left, ＋ right), how long to keep the post. Expired posts are deleted automatically.
-- **我想當志工 (volunteer side):** sign in, choose your township, see only that township's requests, take a job, tap Finish to earn **30 points per hour**. 中文 / EN toggle.
-- **KindWorld features for volunteers** (`kindness.js`, menu on the 我想當志工 page):
-  - **我的檔案 Profile & history:** hours, points, jobs done, badges, every finished job and redeemed reward.
-  - **徽章 Badges:** 8 badges worked out from what you've done (first job, 3 cooking / cleaning / walks, 10 and 50 hours, 3 townships, 300 points), with progress bars. New ones are announced when you tap Finish.
-  - **兌換禮物 Rewards:** spend points on sample rewards (`VOUCHERS`); two taps to confirm, and you get a code. Spending doesn't lower your lifetime points or rank.
-  - **排行榜 Leaderboard:** ranked by hours, for your township or all of Hualien. With `config.js` filled in, each volunteer's public totals (name, township, hours, points, badge count — never the password) are shared through KindWorld's `legacy_blob` table, so every phone sees everyone.
-  - **證書 Certificates:** Bronze 10 h, Silver 30 h, Gold 50 h, Lotus 100 h (`CERTS`); claim one when you reach the hours.
-  - ⚠ Vouchers and certificates are prototype examples, not real coupons or official documents.
-- **3D map of Hualien:** above the township buttons, a 3D map (`hualien-map.js`, three.js 0.160 from jsDelivr) shows all 13 townships as raised blocks with their real borders (`hualien-map-data.js`, generated from the Ministry of the Interior's 鄉鎮市區界線 via `taiwan-atlas`, MIT). Colours follow the landform: green for the Central Mountain Range, sand for the East Rift Valley, aqua for the coast. Tap a township on the map or its button — pointing at a button lifts it on the map with a name tag; picking one turns it blue, raises it and zooms in. The map itself stays still (no swaying or turning). Phones without 3D get the same map flat and tilted.
-- **Google map for the address** (`address-map.js`): under the address box. Picking a township jumps the map straight to it; typing the address moves it to that spot (after a short pause). "在 Google 地圖打開" opens the same place in Google Maps.
+- **Volunteers sign up on KindWorld, not in this app.** The old 我需要志工 / 我想當志工 pages (with points, badges, rewards, leaderboard and certificates, `kindness.js`) were removed in December 2026. Their old addresses (`#give`, `#vol…`) now open the home screen.
+- **打掃 / 陪伴散步** bookings go to the NGO inbox (`#ngo`); an NGO accepts one and it is published to KindWorld as a mission (township only — the NGO gives volunteers the address). See "Account database, upgrade 2" above and `database/upgrade-3-requests.sql`.
+- **租輔具** bookings are saved as before (in KindWorld's `missions` table with `data.source = 'elder-app'` when `config.js` has KindWorld, otherwise on the phone) and listed under 我的預約 / 其他預約.
+- **3D map of Hualien:** the township picker (`townGrid` in `volunteer.js`, used by the address steps and 帶我回家) has a 3D map (`hualien-map.js`, three.js 0.160 from jsDelivr) showing all 13 townships as raised blocks with their real borders (`hualien-map-data.js`, generated from the Ministry of the Interior's 鄉鎮市區界線 via `taiwan-atlas`, MIT). Green for the Central Mountain Range, sand for the East Rift Valley, aqua for the coast. Phones without 3D get the same map flat and tilted.
+- **Google map for the address** (`address-map.js`): under the address box. Picking a township jumps the map to it; typing the address moves it there. "在 Google 地圖打開" opens the same place in Google Maps.
   - **No key (default):** Google's embeddable map — works right away.
-  - **With `GOOGLE_MAPS.key` in `config.js`:** the Maps JavaScript API — the township is outlined, and **double-clicking (double-tapping) the map fills in the street and house number** (and switches the township if needed). A single click does nothing, so moving the map never changes the address. If Google knows the street but not the number, the street is filled in and the cursor waits for the number. You can also drag the pin. Enable "Maps JavaScript API" and "Geocoding API" in Google Cloud, and restrict the key to `https://student135-git.github.io/*`. If Google rejects the key, the app falls back to the no-key map.
-  - The exact spot (when known) is saved with the request, so volunteers get a **🧭 用 Google 地圖導航** button that opens directions, and elders get **在 Google 地圖看位置**.
-- **我需要志工 lists only the signed-in account's posts.** Volunteers see every request under 我想當志工. Until `config.js` is filled in, the app says on these pages that posts stay on this phone.
-- **Hualien only:** the place picker lists the 13 townships of 花蓮縣 north to south (`HL_TOWNS` in `volunteer.js`), each with a small north–south marker. Picking one is animated in 3D: tiles rise in like ridges, tilt toward you on hover, and the chosen one lifts and spins forward while the others sink back (switched off with "reduce motion").
-- **Sharing through KindWorld:** fill in `config.js` with KindWorld's Supabase URL and *anon* key, and requests are saved to KindWorld's `missions` table, so every phone sees the same list. Each request is shaped like a KindWorld mission (category Community, region EA), so it also shows in the KindWorld app; people who join there count toward the 1–6 places. Our own fields (job type, address, who signed up) are in `data.elderApp`. The code is in `kindworld.js`. With `config.js` empty, everything stays on this phone, as before.
-- **Still on each phone:** volunteer accounts and points. Demo requests only appear when `config.js` is empty.
-- **Privacy note:** KindWorld's database currently lets anyone with the public key read and change missions, which includes elders' addresses. Fine for a class demo; lock it down before real use. Lotus is a simple original drawing, not Tzu Chi's logo.
+  - **With `GOOGLE_MAPS.key` in `config.js`:** the township is outlined, and **double-tapping the map fills in the street and house number**. Enable "Maps JavaScript API" and "Geocoding API" in Google Cloud, and restrict the key to `https://student135-git.github.io/*`.
+- **Hualien only:** the 13 townships of 花蓮縣 north to south (`HL_TOWNS` in `volunteer.js`).
+- **KindWorld connection** (`kindworld.js`, `KINDWORLD` in `config.js`): for now our own Supabase project with KindWorld's `users` / `missions` / `legacy_blob` tables (`database/kindworld-tables.sql`), shared with the KindWorld copy in `kindworld-local/` (run `npm --prefix kindworld-local/web run dev`, then open localhost:3000). Swap in the teacher's real KindWorld URL + public key later.
+- **Privacy note:** KindWorld's tables let anyone with the public key read and change them (that is how KindWorld's prototype is built). Use test data only there. Lotus is a simple original drawing, not Tzu Chi's logo.
 
 ## Releasing a change
 
@@ -132,7 +123,7 @@ the new files as one matching set.
 
 1. Create a new **public** repository on GitHub (e.g. `elder-app`).
 2. Click **Add file → Upload files** and drag in all files:
-   `index.html`, `styles.css`, `app.js`, `volunteer.js`, `kindness.js`, `hualien-map.js`, `hualien-map-data.js`, `address-map.js`, `config.js`, `kindworld.js`, `manifest.webmanifest`, `icon.svg`, `README.md`.
+   every file in this folder except `kindworld-local/` (the list of scripts is in `index.html`).
    Click **Commit changes**.
 3. Go to **Settings → Pages**. Under *Build and deployment*, set
    **Source: Deploy from a branch**, **Branch: `main`**, folder **`/ (root)`**, then **Save**.
