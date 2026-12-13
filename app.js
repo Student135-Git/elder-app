@@ -179,6 +179,7 @@ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 /* ===== Text size ===== */
 function applySize() {
   document.documentElement.style.fontSize = SIZES[settings.size];
+  document.documentElement.dataset.size = settings.size; // CSS: one tile per row at the larger sizes
   const atMax = settings.size === SIZES.length - 1;
   sizeBtn.textContent = atMax ? 'A−' : 'A+';
   sizeBtn.setAttribute('aria-label', atMax ? '字體恢復 Reset text size' : '放大字體 Larger text');
@@ -322,7 +323,7 @@ function renderHome() {
     </a>
     <p class="home-foot">
       <a href="#account" data-say="我的帳號">👤 ${typeof sessionName === 'function' && sessionName() ? esc(sessionName()) : '我的帳號'} <span lang="en">${typeof sessionName === 'function' && sessionName() ? 'Account' : 'Sign in'}</span></a>
-      <a href="#ngo" data-say="NGO">🏢 NGO</a>
+      ${typeof vget === 'function' && vget('tc_role', 'elder') === 'ngo' ? '<a href="#ngo" data-say="NGO">🏢 NGO</a>' : ''}
       <a href="#terms">📜 使用條款 <span lang="en">Terms</span></a>
     </p>`;
 }

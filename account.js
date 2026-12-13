@@ -71,7 +71,7 @@ function renderAccount() {
         <button type="button" class="btn-ghost danger" data-acct="delete">${B('刪除我的帳號', 'Delete my account')}</button>`
         : `<p class="note">${B('請先登出再登入一次，才能刪除帳號。', 'Sign out and sign in again to delete the account.')}</p>`}
       </section>
-      <p class="home-foot"><a href="#terms">📜 使用條款 <span lang="en">Terms</span></a></p>
+      <p class="home-foot"><a href="#terms">📜 使用條款 <span lang="en">Terms</span></a><a href="#ngo">🏢 NGO 組織 <span lang="en">NGOs</span></a></p>
     </div>`;
 }
 

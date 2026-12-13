@@ -129,7 +129,7 @@ function renderWater() {
       <div class="cups" aria-hidden="true">${Array.from({ length: WATER_GOAL }, (_, i) => `<span class="cup${i < w.cups ? ' full' : ''}${i === w.cups - 1 ? ' new' : ''}"><i></i></span>`).join('')}</div>
       <p class="dlead">${left ? `再喝 ${left} 杯就達標了` : '今天達標了，真棒！'} <span class="en" lang="en">${left ? `${left} more to go` : 'Goal reached — well done!'}</span></p>
       <button type="button" class="dbtn big" data-d="water+" data-say="喝了一杯">＋ ${bi('喝了一杯', 'I drank a cup')}</button>
-      <button type="button" class="dbtn ghost" data-d="water-" ${w.cups ? '' : 'disabled'}>${bi('少算一杯', 'Remove one')}</button>
+      ${w.cups ? `<button type="button" class="dbtn ghost" data-d="water-">${bi('少算一杯', 'Remove one')}</button>` : ''}
     </section>
     <section class="dcard">
       <button type="button" class="dtoggle" data-d="waterRemind" aria-pressed="${on}"><span class="dtoggle-box" aria-hidden="true"></span>${bi('每 2 小時提醒我喝水', 'Remind me every 2 hours')}</button>
