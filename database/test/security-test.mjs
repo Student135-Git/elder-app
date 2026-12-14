@@ -112,9 +112,18 @@ console.log('— the 5-booking limit counts upcoming bookings only');
 await asOwner();
 for (let i = 0; i < 5; i++) await db.query(`insert into elder_requests (requester, kind, data) values ('小明', 'walk', $1)`, [booking({ date: yesterday })]);
 await asAnon();
-ok((await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking())).ok, 'old untaken bookings do not block a new one');
-for (let i = 0; i < 4; i++) await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking());
-ok((await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking())).error === 'too_many', 'a 6th upcoming booking is refused');
+ok((await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking({ start: '09:00', end: '10:00', hours: 1 }))).ok, 'old untaken bookings do not block a new one');
+for (const start of ['10:00', '11:00', '12:00', '13:00']) await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking({ start, end: start.replace(/:00$/, ':30'), hours: 1 }));
+ok((await j(`select elder_request_create($1,$2,$3)`, elder, 'walk', booking({ start: '15:00', end: '16:00', hours: 1 }))).error === 'too_many', 'a 6th upcoming booking is refused');
+
+console.log('— one booking per service, date and time');
+const other = (await j(`select elder_register($1,$2)`, '小華', 'secret-3')).token;
+ok((await j(`select elder_request_create($1,$2,$3)`, other, 'clean', booking())).ok, 'the first cleaning booking at a time goes through');
+ok((await j(`select elder_request_create($1,$2,$3)`, elder, 'clean', booking())).error === 'taken', 'the same cleaning time cannot be booked twice, even by another elder');
+ok((await j(`select elder_request_create($1,$2,$3)`, other, 'clean', booking({ start: '09:00', end: '11:00' }))).ok, 'a different time is still allowed');
+ok((await j(`select elder_request_create($1,$2,$3)`, other, 'aid', booking({ itemZh: '助行器', itemEn: 'Walker' }))).ok, 'a rental at the cleaning time is not a clash');
+ok((await j(`select elder_request_create($1,$2,$3)`, other, 'aid', booking({ itemZh: '拐杖', itemEn: 'Cane' }))).error === 'taken', 'the same rental time cannot be booked twice');
+ok((await j(`select elder_request_create($1,$2,$3)`, other, 'aid', booking({ start: '10:00', end: '11:00', hours: 1, itemZh: '助行器', itemEn: 'Walker' }))).ok, 'a slot freed by a cancellation can be booked again');
 
 console.log('— delete account');
 ok(!(await j(`select elder_delete_account($1,$2)`, elder, 'wrong')).ok, 'delete needs the password');

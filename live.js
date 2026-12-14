@@ -297,6 +297,10 @@ async function confirmBooking(btn) {
     if (res.error === 'signed_out') { bookSaving = false; await signOut(); rerender(); return; }
     if (res.error === 'too_many') { bookSaving = false; showToast('已經有 5 個預約在等確認\nYou already have 5 bookings waiting'); return; }
     if (res.error === 'not_elder') { bookSaving = false; showToast('NGO 帳號不能預約\nNGO accounts cannot book'); return; }
+    if (res.error === 'taken') {
+      bookSaving = false; booking.slot = null; renderBook(kind);
+      showToast('這個時段已經有人預約了，請選別的時間\nThat time is already booked. Please choose another time.'); return;
+    }
     if (res.error !== 'upgrade') { bookSaving = false; showToast('無法送出，請稍後再試\nCould not send. Please try again.'); return; }
     // 'upgrade': the database has no NGO inbox yet — save it the old way below.
   }

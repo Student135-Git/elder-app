@@ -1,0 +1,32 @@
+# Runs the account database security tests (database/test) on every push and pull request.
+# They run the SQL files in a real Postgres (PGlite) and touch nothing online.
+name: Database security tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: database/test/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: database/test
+        run: npm ci
+
+      - name: Run the security tests
+        working-directory: database/test
+        run: npm test

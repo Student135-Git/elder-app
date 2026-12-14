@@ -38,7 +38,7 @@ async function call(p, body) {
 
 async function add(name, password) {
   const res = await call('/rpc/elder_register', { p_name: name, p_password: password });
-  const why = { taken: 'name already used', invalid: 'name 2–20 characters, password at least 4' };
+  const why = { taken: 'name already used', invalid: 'name 2–20 characters, password at least 6' };
   console.log(res.ok ? `created  ${res.name}` : `skipped  ${name} (${why[res.error] || res.error})`);
 }
 

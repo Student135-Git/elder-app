@@ -50,6 +50,13 @@ begin
      or char_length(coalesce(p_data->>'address', '')) < 2 then
     return json_build_object('ok', false, 'error', 'invalid');
   end if;
+  -- One booking per service, date and start time (the same rule the app shows). The lock makes
+  -- two phones that book at the same moment take turns, so both cannot pass this check.
+  perform pg_advisory_xact_lock(hashtext(p_kind || '|' || (p_data->>'date') || '|' || (p_data->>'start')));
+  if exists (select 1 from elder_requests where kind = p_kind and status in ('pending', 'approved')
+      and data->>'date' = p_data->>'date' and data->>'start' = p_data->>'start') then
+    return json_build_object('ok', false, 'error', 'taken');
+  end if;
   -- Only upcoming bookings still waiting count; past ones nobody took do not block new ones.
   if (select count(*) from elder_requests where requester = v_name and status = 'pending'
       and (data->>'date') >= to_char(now() at time zone 'Asia/Taipei', 'YYYY-MM-DD')) >= 5 then
