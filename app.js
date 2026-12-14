@@ -133,10 +133,11 @@ const PRODUCTS = [
 ];
 
 // One colour per section (white text passes contrast on all of them).
+// Sage & Cream palette: every section uses Forest Green (its emoji icon tells it apart).
 const COLORS = {
-  medicine: '#0F766E', food: '#C2410C', clothes: '#0E7490', transport: '#1F5FBF',
-  body: '#6B46C1', tc: '#1D6FB8', fun: '#BE185D', home: '#8A5A2B',
-  shop: '#1E293B', cart: '#1E293B',
+  medicine: '#315C48', food: '#315C48', clothes: '#315C48', transport: '#315C48',
+  body: '#315C48', tc: '#315C48', fun: '#315C48', home: '#315C48',
+  shop: '#315C48', cart: '#315C48',
 };
 
 const HOME_TITLE = '生活助手';
