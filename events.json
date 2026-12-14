@@ -1,53 +1,11 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "sources": [
   "https://hualien.travel/zh-tw/events/",
   "https://cloud.culture.tw (文化部)",
   "https://hualieneventslist.netlify.app/"
  ],
  "events": [
-  {
-   "id": "ht-1178",
-   "source": "花蓮旅遊網",
-   "area": "花蓮市",
-   "start": "2026-12-13",
-   "end": "2026-12-13",
-   "url": "https://hualien.travel/zh-tw/event/1178",
-   "organizer": "花蓮市公所、花蓮市民代表會",
-   "zh": {
-    "kind": "運動",
-    "title": "2026 冬季愛花蓮・山海漫步走",
-    "when": "2026/12/13（14:00－17:00）",
-    "place": "太平洋公園曙光廣場（沙灘排球場前綠地）"
-   },
-   "en": {
-    "kind": "Sports",
-    "title": "2026 Winter Love Hualien Mountain & Sea Walk",
-    "when": "Dec 13, 2026",
-    "place": "Pacific Park Dawn Plaza, Hualien City (green by the beach volleyball courts)"
-   }
-  },
-  {
-   "id": "hualien-christmas-2026-guangfu-fuli",
-   "source": "curated",
-   "area": "光復鄉",
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "url": "https://hualiennow.tw/event/hualien-christmas-2026-guangfu-fuli",
-   "organizer": "",
-   "zh": {
-    "kind": "市集",
-    "place": "光復：天主教會大馬堂區聖保祿歸化堂；富里：富里車站站前藝文公園",
-    "title": "2026 花蓮幸福聖誕城「山海共響・聖誕尋禮」光復・富里聖誕市集",
-    "when": "2026/12/12 – 12/13"
-   },
-   "en": {
-    "kind": "Market",
-    "place": "Guangfu: St. Paul Catholic Church; Fuli: Fuli Station Arts Park",
-    "title": "2026 Hualien Christmas City: Guangfu & Fuli Christmas Market",
-    "when": "Dec 12 – Dec 13, 2026"
-   }
-  },
   {
    "id": "yanliao-east-coast-trip-2026",
    "source": "curated",
@@ -301,6 +259,27 @@
    }
   },
   {
+   "id": "ht-1181",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "url": "https://hualien.travel/zh-tw/event/1181",
+   "organizer": "花蓮縣文化局、花蓮縣政府教育處、國立東華大學",
+   "zh": {
+    "kind": "音樂",
+    "title": "2026 洄瀾藝術節《夢回心聲・唱響洄瀾》",
+    "when": "2026/12/19（14:00）",
+    "place": "花蓮縣立中正體育館"
+   },
+   "en": {
+    "kind": "Music",
+    "title": "2026 Hualien Arts Festival: Singalong Hualien",
+    "when": "Dec 19, 2026",
+    "place": "Hualien County Zhongzheng Stadium"
+   }
+  },
+  {
    "id": "moc-6b1bdaf326b3246558cc50f6",
    "source": "文化部",
    "area": "花蓮市",
@@ -322,24 +301,45 @@
    }
   },
   {
-   "id": "moc-6aec434c26b3245efc753791",
-   "source": "文化部",
+   "id": "ht-1180",
+   "source": "花蓮旅遊網",
    "area": "花蓮市",
    "start": "2026-12-19",
-   "end": "2026-12-19",
-   "url": "https://www.hccc.gov.tw/",
-   "organizer": "花蓮縣文化局",
+   "end": "2026-12-20",
+   "url": "https://hualien.travel/zh-tw/event/1180",
+   "organizer": "花蓮縣政府",
    "zh": {
-    "kind": "音樂",
-    "title": "2026洄瀾藝術節  夢回心聲・唱響洄瀾",
-    "when": "2026/12/19",
-    "place": "花蓮縣立中正體育館"
+    "kind": "節慶",
+    "title": "2026 森之音・美崙山森林季",
+    "when": "2026/12/19 – 12/20（12/19 11:00－19:00、12/20 11:00－18:00）",
+    "place": "花蓮美崙山大草坪（美崙山公園）"
    },
    "en": {
-    "kind": "Music",
-    "title": "2026 Hualien Arts Festival: Singalong Hualien",
-    "when": "Dec 19, 2026",
-    "place": "Hualien County Zhongzheng Stadium"
+    "kind": "Festival",
+    "title": "2026 森之音・美崙山森林季",
+    "when": "Dec 19 – Dec 20, 2026",
+    "place": "Hualien City, Hualien"
+   }
+  },
+  {
+   "id": "ht-1182",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "url": "https://hualien.travel/zh-tw/event/1182",
+   "organizer": "花蓮流行音樂AI實驗基地",
+   "zh": {
+    "kind": "節慶",
+    "title": "年末花流聖誕節",
+    "when": "2026/12/19 – 12/27",
+    "place": "花蓮文創園區第19棟"
+   },
+   "en": {
+    "kind": "Festival",
+    "title": "年末花流聖誕節",
+    "when": "Dec 19 – Dec 27, 2026",
+    "place": "Hualien City, Hualien"
    }
   },
   {
