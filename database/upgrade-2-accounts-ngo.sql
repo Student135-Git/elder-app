@@ -95,7 +95,7 @@ create or replace function public.elder_register(p_name text, p_password text)
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare v_name text := btrim(p_name);
 begin
-  if char_length(v_name) < 2 or char_length(v_name) > 20
+  if v_name is null or p_password is null or char_length(v_name) < 2 or char_length(v_name) > 20
      or char_length(p_password) < 6 or char_length(p_password) > 72 then
     return json_build_object('ok', false, 'error', 'invalid');
   end if;
@@ -112,7 +112,7 @@ create or replace function public.elder_register_ngo(p_name text, p_password tex
 returns json language plpgsql security definer set search_path = public, extensions as $$
 declare v_name text := btrim(p_name); v_org jsonb;
 begin
-  if char_length(v_name) < 2 or char_length(v_name) > 20
+  if v_name is null or p_password is null or p_org is null or char_length(v_name) < 2 or char_length(v_name) > 20
      or char_length(p_password) < 8 or char_length(p_password) > 72
      or char_length(btrim(coalesce(p_org->>'orgName', ''))) < 2
      or coalesce(p_org->>'email', '') !~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'
@@ -142,7 +142,7 @@ begin
   if v_row.locked_until is not null and v_row.locked_until > now() then
     return json_build_object('ok', false, 'error', 'locked', 'minutes', ceil(extract(epoch from v_row.locked_until - now()) / 60));
   end if;
-  if v_row.password_hash <> crypt(p_password, v_row.password_hash) then
+  if p_password is null or v_row.password_hash is distinct from crypt(p_password, v_row.password_hash) then
     update elder_accounts set
       locked_until = case when failed_logins + 1 >= 5 then now() + interval '10 minutes' else null end,
       failed_logins = case when failed_logins + 1 >= 5 then 0 else failed_logins + 1 end
@@ -174,8 +174,8 @@ declare v_name text := elder_who(p_token); v_row elder_accounts%rowtype;
 begin
   if v_name is null then return json_build_object('ok', false, 'error', 'signed_out'); end if;
   select * into v_row from elder_accounts where name = v_name;
-  if v_row.password_hash <> crypt(p_old, v_row.password_hash) then return json_build_object('ok', false, 'error', 'wrong'); end if;
-  if char_length(p_new) < (case when v_row.role = 'ngo' then 8 else 6 end) or char_length(p_new) > 72 then
+  if p_old is null or v_row.password_hash is distinct from crypt(p_old, v_row.password_hash) then return json_build_object('ok', false, 'error', 'wrong'); end if;
+  if p_new is null or char_length(p_new) < (case when v_row.role = 'ngo' then 8 else 6 end) or char_length(p_new) > 72 then
     return json_build_object('ok', false, 'error', 'invalid');
   end if;
   update elder_accounts set password_hash = crypt(p_new, gen_salt('bf', 10)) where name = v_name;
@@ -190,7 +190,7 @@ declare v_name text := elder_who(p_token); v_row elder_accounts%rowtype;
 begin
   if v_name is null then return json_build_object('ok', false, 'error', 'signed_out'); end if;
   select * into v_row from elder_accounts where name = v_name;
-  if v_row.password_hash <> crypt(p_password, v_row.password_hash) then return json_build_object('ok', false, 'error', 'wrong'); end if;
+  if p_password is null or v_row.password_hash is distinct from crypt(p_password, v_row.password_hash) then return json_build_object('ok', false, 'error', 'wrong'); end if;
   delete from elder_accounts where name = v_name; -- sessions and NGO missions go with it
   return json_build_object('ok', true);
 end $$;
@@ -270,6 +270,10 @@ do $$ declare f text; begin
     execute format('grant execute on function public.%s to anon, authenticated', f);
   end loop;
 end $$;
+
+-- The name list is no longer readable with the app's public key (names were
+-- enough to try passwords or lock accounts). Read it in the SQL Editor instead.
+revoke all on public.elder_accounts_list from anon, authenticated;
 
 -- ---------- for YOU (SQL Editor only; the app cannot call these) ----------
 -- See NGOs waiting for approval:

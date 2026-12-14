@@ -1,0 +1,12 @@
+{
+  "name": "elder-app-database-tests",
+  "private": true,
+  "type": "module",
+  "description": "Runs the account database SQL in PGlite and checks its security rules.",
+  "scripts": {
+    "test": "node security-test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17"
+  }
+}

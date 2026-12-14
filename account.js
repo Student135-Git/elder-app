@@ -102,6 +102,8 @@ async function deleteAccount(btn) {
     if (!res.ok) {
       if (res.error === 'wrong') return acctErr('a-del-err', '密碼不正確。', 'The password is not correct.');
       if (res.error === 'upgrade') return acctErr('a-del-err', ...NGO_UPGRADE_MSG);
+      if (res.error === 'signed_out') { await signOut(); rerender(); showToast('請重新登入再刪除\nPlease sign in again, then delete'); return; }
+      return acctErr('a-del-err', '沒有刪除，請稍後再試。', 'The account was not deleted. Please try again.');
     }
     const n = sessionName();
     const us = getUsers(); delete us[n]; saveUsers(us, true);
@@ -414,7 +416,7 @@ document.addEventListener('keydown', (e) => {
 window.addEventListener('hashchange', () => { if (currentView() === 'ngo') { readNgoDraft(); } else { ngoInfo = null; ngoList = null; ngoInboxList = null; } });
 
 /* ---------- NGO inbox: 居家 bookings (打掃, 陪伴散步) ---------- */
-const REQ_KIND = { clean: ['🧹', '打掃', 'Cleaning', 'Community'], walk: ['🚶', '陪伴散步', 'A walk together', 'Healthcare'] };
+const REQ_KIND = { clean: ['🧹', '打掃', 'Cleaning', 'Community'], walk: ['🚶', '陪伴散步', 'A walk together', 'Healthcare'], aid: ['🦯', '送輔具', 'Deliver a device', 'Healthcare'] };
 
 function ngoInboxHTML() {
   if (ngoInboxList === false) return `<p class="note-box">${B('居家預約還不能送到這裡：資料庫要先執行 database/upgrade-3-requests.sql。', 'Live / Reside bookings cannot come here yet: run database/upgrade-3-requests.sql first.')}</p>`;
@@ -434,7 +436,7 @@ function inboxCard(r) {
   const place = `花蓮縣${d.town || ''}${d.address || ''}`;
   const status = { approved: ['✅', '已接受，已發布', 'Accepted and published'], rejected: ['❌', '無法安排', 'Declined'], cancelled: ['🚫', '長輩已取消', 'Cancelled by the elder'] }[r.status];
   return `<section class="dcard inbox ${r.status}">
-      <p class="dcard-t">${k[0]} ${B(k[1], k[2])}</p>
+      <p class="dcard-t">${k[0]} ${d.itemZh ? B(`${k[1]}：${esc(d.itemZh)}`, `${k[2]}: ${esc(d.itemEn || '')}`) : B(k[1], k[2])}</p>
       <ul class="jfacts">
         <li><span aria-hidden="true">👤</span><span>${esc(r.requester)}</span></li>
         <li><span aria-hidden="true">📅</span><span>${esc(d.date || '')}・${esc(d.start || '')}–${esc(d.end || '')}</span></li>
@@ -458,7 +460,7 @@ function requestMission(r, id, people) {
   const [h, m] = d.start.split(':').map(Number);
   deadline.setHours(Math.max(0, h - 3), m, 0, 0); // sign-ups close 3 hours before
   return {
-    id, title: `${k[1]} ${k[2]}・${d.town}`,
+    id, title: `${k[1]}${d.itemZh ? `（${d.itemZh}）` : ''} ${k[2]}・${d.town}`,
     description: `幫花蓮縣${d.town}的長輩${k[1]}。${d.date} ${d.start}–${d.end}。詳細地址由 ${org} 告訴報名的志工。\n${k[2]} for an elder in ${d.town}, Hualien, on ${d.date}, ${d.start}–${d.end}. ${org} gives volunteers the address.`,
     location: `花蓮縣${d.town}`, city: d.town,
     date: d.date, startTime: d.start, endTime: d.end, hours: Number(d.hours) || 1,

@@ -41,7 +41,7 @@ const TERMS = [
     ['預約打掃和陪伴散步要有帳號。', 'You must have an account to book cleaning or a walk.'],
     ['請自己保管密碼，不要告訴別人。', 'Keep your password safe. Do not tell your password to other persons.'],
     ['新密碼至少要 6 個字。密碼連續錯 5 次，帳號會鎖 10 分鐘。', 'A new password must have 6 or more characters. After 5 wrong passwords, the account locks for 10 minutes.'],
-    ['我們把帳號名稱、加密後的密碼和志工積分存在 Supabase 資料庫。我們看不到您的密碼。', 'We keep your account name, a coded copy of your password and your volunteer points in a Supabase database. We cannot see your password.'],
+    ['我們把帳號名稱、加密後的密碼和預約存在 Supabase 資料庫。我們看不到您的密碼。', 'We keep your account name, a coded copy of your password and your bookings in a Supabase database. We cannot see your password.'],
     ['您可以在「我的帳號」修改密碼、登出或刪除帳號。刪除後不能復原。', 'In My account, you can change your password, sign out or delete your account. You cannot get a deleted account back.'],
   ]],
   ['💾', '存在您手機上的資料', 'Data on your phone', [

@@ -4,3 +4,4 @@ mock.js
 serve.js
 .claude/
 kindworld-local/
+node_modules/

@@ -64,7 +64,7 @@ declare
   v_row elder_accounts%rowtype;
 begin
   select * into v_row from elder_accounts where lower(name) = lower(btrim(p_name));
-  if not found or v_row.password_hash <> crypt(p_password, v_row.password_hash) then
+  if not found or p_password is null or v_row.password_hash is distinct from crypt(p_password, v_row.password_hash) then
     return json_build_object('ok', false, 'error', 'wrong');
   end if;
   update elder_accounts set last_login = now() where name = v_row.name;
@@ -78,8 +78,8 @@ grant execute on function public.elder_register(text, text) to anon, authenticat
 grant execute on function public.elder_login(text, text) to anon, authenticated;
 
 -- The list for checking who has an account: names and dates only, never the password.
--- It is readable with the app's public key, so anyone who has that key can see
--- the account names (the leaderboard already shows names).
+-- Read it in the SQL Editor: select * from elder_accounts_list;
+-- It is NOT readable with the app's public key (names alone are enough to try passwords).
 create or replace view public.elder_accounts_list as
   select name, created_at, last_login from public.elder_accounts order by created_at desc;
-grant select on public.elder_accounts_list to anon, authenticated;
+revoke all on public.elder_accounts_list from anon, authenticated;

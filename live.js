@@ -277,12 +277,15 @@ async function confirmBooking(btn) {
   const slot = s.slots.find((x) => x[0] === booking.slot);
   if (!slot || !booking.date) return;
   bookSaving = true;
-  if (s.login && accounts.on && accounts.token()) {
+  const item = AID_ITEMS.find((a) => a.id === booking.item);
+  // Signed in: every booking (打掃, 陪伴散步, 租輔具) goes to the NGO inbox.
+  if (accounts.on && accounts.token()) {
     let res;
     try {
-      res = await accounts.requestCreate(kind, {
+      res = await accounts.requestCreate(kind === 'rent' ? 'aid' : kind, {
         date: booking.date, start: slot[0], end: slot[1], hours: hoursOf(slot),
         town: booking.town, address: booking.address, lat: booking.lat ?? null, lng: booking.lng ?? null,
+        ...(item ? { item: item.id, itemZh: item.zh, itemEn: item.en } : {}),
       });
     } catch { res = { ok: false, error: 'net' }; }
     if (res.ok) {
@@ -293,10 +296,10 @@ async function confirmBooking(btn) {
     }
     if (res.error === 'signed_out') { bookSaving = false; await signOut(); rerender(); return; }
     if (res.error === 'too_many') { bookSaving = false; showToast('已經有 5 個預約在等確認\nYou already have 5 bookings waiting'); return; }
+    if (res.error === 'not_elder') { bookSaving = false; showToast('NGO 帳號不能預約\nNGO accounts cannot book'); return; }
     if (res.error !== 'upgrade') { bookSaving = false; showToast('無法送出，請稍後再試\nCould not send. Please try again.'); return; }
     // 'upgrade': the database has no NGO inbox yet — save it the old way below.
   }
-  const item = AID_ITEMS.find((a) => a.id === booking.item);
   const now = Date.now();
   const job = {
     id: String(now), types: [s.type], desc: item ? `租借：${item.zh} Rental: ${item.en}` : '', city: booking.town,
@@ -304,9 +307,7 @@ async function confirmBooking(btn) {
     hours: hoursOf(slot), start: slot[0], people: 1, date: booking.date,
     posted: now, expires: dateEnd(booking.date), taken: [], owner: sessionName() || GUEST_NAME,
   };
-  const ok = await pushJob(job); // shares it through KindWorld when connected
-  bookSaving = false;
-  if (!ok) return;
+  bookSaving = false; // kept on this phone only (see volunteer.js)
   saveJobs([job, ...getJobs()]);
   store.set('bookings', [job.id, ...getBookings()].slice(0, 30));
   booking = { ...booking, step: 'done' };
@@ -497,30 +498,33 @@ document.addEventListener('click', (e) => {
   document.body.classList.remove('sheet-open');
 });
 
-/* ---------- 我的預約: status of 打掃 / 陪伴散步 requests (NGO inbox) ---------- */
+/* ---------- 我的預約: status of 打掃 / 陪伴散步 / 租輔具 requests (NGO inbox) ---------- */
 const REQ_STATUS = {
   pending: ['⏳', '等待 NGO 確認', 'Waiting for the NGO'],
+  expired: ['⌛', '沒有 NGO 接受', 'No NGO took it'],
   approved: ['✅', 'NGO 已接受', 'Accepted by the NGO'],
   rejected: ['❌', 'NGO 無法安排', 'The NGO cannot do it'],
   cancelled: ['🚫', '已取消', 'Cancelled'],
 };
 
 function reqCard(r) {
-  const svc = SERVICES[r.kind] || SERVICES.clean;
+  const svc = SERVICES[r.kind === 'aid' ? 'rent' : r.kind] || SERVICES.clean;
   const d = r.data || {};
-  const st = REQ_STATUS[r.status] || REQ_STATUS.pending;
+  const past = d.date < ymd(Date.now());
+  const shown = r.status === 'pending' && past ? 'expired' : r.status;
+  const st = REQ_STATUS[shown] || REQ_STATUS.pending;
   const tel = (r.ngo_phone || '').replace(/[^0-9+]/g, '');
-  return `<article class="vcard req req-${r.status}">
+  return `<article class="vcard req req-${shown}">
       <p class="req-st">${st[0]} ${B(st[1], st[2])}</p>
-      <p class="live-big">${svc.icon} ${B(svc.zh, svc.en)}</p>
+      <p class="live-big">${svc.icon} ${d.itemZh ? B(`${svc.zh}：${esc(d.itemZh)}`, `${svc.en}: ${esc(d.itemEn || '')}`) : B(svc.zh, svc.en)}</p>
       <ul class="jfacts">
-        <li><span aria-hidden="true">📅</span>${B(`${fmtDate(dateEnd(d.date), 'zh')}・${d.start}–${d.end}`, `${fmtDate(dateEnd(d.date), 'en')} · ${d.start}–${d.end}`)}</li>
+        <li><span aria-hidden="true">📅</span>${B(`${fmtDate(dateEnd(d.date), 'zh')}・${esc(d.start)}–${esc(d.end)}`, `${fmtDate(dateEnd(d.date), 'en')} · ${esc(d.start)}–${esc(d.end)}`)}</li>
         <li><span aria-hidden="true">📍</span><span>花蓮縣${esc(d.town || '')} ${esc(d.address || '')}</span></li>
         ${r.ngo_name ? `<li><span aria-hidden="true">🏢</span><span>${esc(r.ngo_name)}</span></li>` : ''}
         ${r.ngo_note ? `<li><span aria-hidden="true">💬</span><span>${esc(r.ngo_note)}</span></li>` : ''}
       </ul>
       ${r.status === 'approved' && tel ? `<a class="btn-ghost" href="tel:${tel}">📞 ${B(`打給 NGO ${esc(r.ngo_phone)}`, 'Call the NGO')}</a>` : ''}
-      ${r.status === 'pending' ? `<button type="button" class="btn-ghost danger" data-live="cancelreq" data-id="${r.id}">${B('取消預約', 'Cancel the booking')}</button>` : ''}
+      ${shown === 'pending' ? `<button type="button" class="btn-ghost danger" data-live="cancelreq" data-id="${Number(r.id)}">${B('取消預約', 'Cancel the booking')}</button>` : ''}
     </article>`;
 }
 
@@ -530,7 +534,9 @@ async function loadMyRequests() {
   const box = document.getElementById('live-reqs');
   if (!box || !res.ok) return;
   const today = ymd(Date.now());
-  const list = (res.requests || []).filter((r) => (r.data && r.data.date >= today) || r.status === 'pending');
+  // Upcoming bookings, plus past ones from the last 7 days so the elder sees what happened.
+  const weekAgo = ymd(Date.now() - 7 * DAY_MS);
+  const list = (res.requests || []).filter((r) => r.data && r.data.date >= weekAgo);
   if (!list.length) return;
   box.innerHTML = `<h2 class="vh">${B('我的預約', 'My bookings')}</h2>${list.map(reqCard).join('')}`;
   box.hidden = false;

@@ -63,7 +63,5 @@ const accounts = (() => {
     requestCancel: (id) => withToken('elder_request_cancel', { p_id: id }),
     ngoInbox: () => withToken('ngo_inbox'),
     ngoDecide: (id, approve, docId, mission, note) => withToken('ngo_request_decide', { p_id: id, p_approve: approve, p_doc_id: docId == null ? null : String(docId), p_mission: mission || null, p_note: note || null }),
-    // Names and dates only (no passwords) — for checking who has signed up.
-    list: () => call('/elder_accounts_list?select=name,created_at,last_login'),
   };
 })();

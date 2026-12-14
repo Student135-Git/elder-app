@@ -47,49 +47,16 @@ function vinit() {
   if (vInited) return;
   vInited = true;
   vlang = vget('tc_lang', 'zh') === 'en' ? 'en' : 'zh';
-  if (kw.on) {
-    syncJobs();
-    setInterval(syncJobs, 20000);
-  }
+  // Older versions downloaded everyone's bookings from KindWorld; keep only this phone's own.
+  const mine = store.get('bookings', []);
+  const jobs = getJobs();
+  const own = jobs.filter((j) => Array.isArray(mine) && mine.includes(j.id));
+  if (own.length !== jobs.length) saveJobs(own);
 }
 
-/* ---------- KindWorld sync (only when config.js is filled in) ---------- */
-let syncing = null;
-
-// Fetch the shared list and keep a copy here, so screens can still draw offline.
-function syncJobs() {
-  if (!kw.on) return Promise.resolve(true);
-  if (syncing) return syncing;
-  syncing = kw.list()
-    .then((list) => {
-      const changed = JSON.stringify(list) !== JSON.stringify(getJobs());
-      saveJobs(list);
-      // Redraw lists, but never a form someone is typing in.
-      if (changed && currentView() === 'home') rerender();
-      return true;
-    })
-    .catch(() => false)
-    .finally(() => { syncing = null; });
-  return syncing;
-}
-
-function netFail() {
-  showToast(L('無法連線，請稍後再試\nCould not connect', 'Could not connect.\nPlease try again.'));
-}
-
-async function pushJob(j) {
-  if (!kw.on) return true;
-  try { await kw.save(j); return true; } catch { netFail(); return false; }
-}
-
-async function dropJob(id) {
-  if (!kw.on) return true;
-  try { await kw.remove(id); return true; } catch { netFail(); return false; }
-}
-
-// Sign-ups from this app plus any made in the KindWorld app.
-const signedUp = (j) => j.taken.length + (j.extra || 0);
-
+/* Bookings made without an account (or before the database had the NGO inbox)
+   stay on this phone only. They are never copied to KindWorld's tables, which
+   anyone can read: they hold home addresses. */
 const getJobs = () => vget('tc_jobs', []);
 const saveJobs = (j) => vset('tc_jobs', j);
 const getUsers = () => vget('tc_users', {});
@@ -136,26 +103,26 @@ function twoTap(btn, confirmHTML, action) {
   }, 4000);
 }
 
-// Without KindWorld, posts never leave this phone — say so plainly.
+// Say plainly that a phone-only booking reaches nobody.
 function shareNote() {
-  if (kw.on) return '';
-  return `<p class="ferr local-note">${B('目前只存在這支手機：還沒連上 KindWorld，所以其他手機看不到這些需求。', 'Saved on this phone only: not connected to KindWorld yet, so other phones can’t see these requests.')}</p>`;
+  return `<p class="ferr local-note">${B('這個預約只存在這支手機上，NGO 收不到。請登入後再預約，NGO 才會收到。', 'This booking is saved on this phone only; no NGO receives it. Sign in and book again so an NGO receives it.')}</p>`;
 }
 
 function giveCard(j) {
-  const types = j.types.map((k) => B(`${JOB_TYPES[k].icon} ${JOB_TYPES[k].zh}`, JOB_TYPES[k].en)).join('');
+  const types = (Array.isArray(j.types) ? j.types : []).filter((k) => JOB_TYPES[k])
+    .map((k) => B(`${JOB_TYPES[k].icon} ${JOB_TYPES[k].zh}`, JOB_TYPES[k].en)).join('');
   return `
     <article class="vcard">
       <div class="jtypes">${types}</div>
+      ${j.desc ? `<p class="vnote">${esc(j.desc)}</p>` : ''}
       <ul class="jfacts">
-        <li><span aria-hidden="true">📍</span>${B(`${j.city} ${esc(j.address)}`, `${cityLabel(j.city, 'en')}`)}</li>
+        <li><span aria-hidden="true">📍</span>${B(`${esc(j.city)} ${esc(j.address)}`, esc(cityLabel(j.city, 'en')))}</li>
         <li><span aria-hidden="true">📅</span>${B(fmtDate(dateEnd(j.date), 'zh'), fmtDate(dateEnd(j.date), 'en'))}</li>
-        <li><span aria-hidden="true">🕘</span>${B(`${j.start}・${j.hours} 小時`, `${j.start} · ${j.hours} hr`)}</li>
-        <li><span aria-hidden="true">👥</span>${B(`已報名 ${signedUp(j)} / ${j.people} 人`, `${signedUp(j)} of ${j.people} signed up`)}</li>
-        <li><span aria-hidden="true">⏳</span>${B(`保留到 ${fmtDate(j.expires, 'zh')}，之後自動刪除`, `Kept until ${fmtDate(j.expires, 'en')}, then deleted automatically`)}</li>
+        <li><span aria-hidden="true">🕘</span>${B(`${esc(j.start)}・${Number(j.hours) || 0} 小時`, `${esc(j.start)} · ${Number(j.hours) || 0} hr`)}</li>
       </ul>
+      ${shareNote()}
       <a class="btn-ghost" href="${addrMap.searchURL(j.lat != null ? `${j.lat},${j.lng}` : addrMap.full(j.city, j.address))}" target="_blank" rel="noopener">${B('在 Google 地圖看位置', 'See it on Google Maps')} ↗</a>
-      <button type="button" class="btn-ghost danger" data-v="del" data-id="${j.id}">${B('刪除這篇貼文', 'Delete this post')}</button>
+      <button type="button" class="btn-ghost danger" data-v="del" data-id="${esc(j.id)}">${B('刪除這個預約', 'Delete this booking')}</button>
     </article>`;
 }
 
@@ -373,7 +340,6 @@ document.addEventListener('click', (e) => {
   const d = el.dataset;
   switch (d.v) {
     case 'del': twoTap(el, B('再按一次，確定刪除', 'Tap again to delete'), async () => {
-      if (!(await dropJob(d.id))) return;
       saveJobs(getJobs().filter((j) => j.id !== d.id));
       rerender();
     }); break;

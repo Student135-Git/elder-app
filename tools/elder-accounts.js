@@ -7,7 +7,7 @@
    Create one:    node tools/elder-accounts.js add 王奶奶 123456   (6+ characters)
    Create many:   node tools/elder-accounts.js add-file elders.csv
                   (one "name,password" per line)
-   List all:      node tools/elder-accounts.js list
+   List all:      Supabase SQL Editor → select * from elder_accounts_list;
 
    Passwords are scrambled inside the database and can never be
    read back. Needs Node 18 or newer.
@@ -52,9 +52,8 @@ async function add(name, password) {
       if (name && password) await add(name, password);
     }
   } else if (cmd === 'list') {
-    const rows = await call('/elder_accounts_list?select=name,created_at,last_login');
-    console.log(`${rows.length} account(s)`);
-    for (const r of rows) console.log(`${r.name}\tcreated ${r.created_at.slice(0, 10)}\tlast sign-in ${r.last_login ? r.last_login.slice(0, 16).replace('T', ' ') : '-'}`);
+    // The name list is no longer readable with the public key (database upgrade 2).
+    console.log('Open Supabase → SQL Editor and run:  select * from elder_accounts_list;');
   } else {
     console.log('Usage:\n  node tools/elder-accounts.js add <name> <password>\n  node tools/elder-accounts.js add-file <file.csv>\n  node tools/elder-accounts.js list');
   }

@@ -58,7 +58,7 @@ From a friend's project "Hualien Events & Reminders", rebuilt in this app's styl
   - profile sync: volunteer points and hours follow the account to another phone;
   - **NGO accounts** (`#ngo`, `account.js`): an organisation applies with name, email, phone; it stays *pending* until you approve it. Approved NGOs publish volunteer work, saved in `ngo_missions` in KindWorld's mission format (`organizer` / `organizerId` come from the approved account) and sent to KindWorld's `missions` table when `KINDWORLD` in `config.js` is filled in. The work shows only in KindWorld, not in 生活助手.
   - Approve NGOs in the SQL Editor: `select * from ngo_requests;` then `select ngo_approve('帳號名稱');` (or `select ngo_approve('帳號名稱', false);` to reject). The app's public key cannot call these.
-  - Tested in PGlite (Postgres 17 in Node) with 27 checks; the app flows were tested against `mock.js`.
+  - Tested in PGlite with `database/test/security-test.mjs` (see "Security model" below); the app flows were tested against `mock.js`.
 
 ### Look and checks
 
@@ -112,6 +112,14 @@ From a friend's project 「樂・花蓮銀髮健康生活」, rebuilt in this ap
 - **Hualien only:** the 13 townships of 花蓮縣 north to south (`HL_TOWNS` in `volunteer.js`).
 - **KindWorld connection** (`kindworld.js`, `KINDWORLD` in `config.js`): for now our own Supabase project with KindWorld's `users` / `missions` / `legacy_blob` tables (`database/kindworld-tables.sql`), shared with the KindWorld copy in `kindworld-local/` (run `npm --prefix kindworld-local/web run dev`, then open localhost:3000). Swap in the teacher's real KindWorld URL + public key later.
 - **Privacy note:** KindWorld's tables let anyone with the public key read and change them (that is how KindWorld's prototype is built). Use test data only there. Lotus is a simple original drawing, not Tzu Chi's logo.
+
+## Security model (account database)
+
+- **Run order in Supabase → SQL Editor:** `database/accounts.sql` (once), then `database/upgrade-2-accounts-ngo.sql`, then `database/upgrade-3-requests.sql`. Upgrades 2 and 3 are safe to run again — re-run both after changing them. Do **not** re-run `accounts.sql` after the upgrades (it would put back the old sign-in function).
+- **What the app's public key can do:** only call the functions in those files. It cannot read `elder_accounts`, `elder_sessions`, `elder_requests`, `ngo_missions`, the account-name list (`elder_accounts_list`) or the NGO applications (`ngo_requests`), and it cannot approve NGOs. Passwords are bcrypt; sessions store only a SHA-256 of the token. Every password check is NULL-safe.
+- **Who sees an elder's address:** only approved NGOs, in their inbox. Missions sent to KindWorld carry the township only. Bookings made without signing in stay on the phone.
+- **Deliberately open:** KindWorld's `users` / `missions` / `legacy_blob` (`database/kindworld-tables.sql`), because KindWorld's prototype works that way — anyone with the key can read and change them. Nothing private goes there.
+- **Tests:** `cd database/test && npm install && npm test` runs every SQL file in PGlite (Postgres in Node) and checks 51 rules, including NULL / empty passwords, lockout, private-table access, NGO approval and the booking inbox. Run it after any SQL change.
 
 ## Releasing a change
 
