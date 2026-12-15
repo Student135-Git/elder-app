@@ -4,7 +4,7 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-14";
+let EVENTS_UPDATED = "2026-12-15";
 let HL_EVENTS = [
  {
   "id": "yanliao-east-coast-trip-2026",
@@ -256,6 +256,27 @@ let HL_EVENTS = [
    "title": "2026 Liyu Lake Waterfront Light Festival",
    "when": "Nov 28, 2026 – Jan 31, 2027",
    "place": "Liyu Lake"
+  }
+ },
+ {
+  "id": "ht-1183",
+  "source": "花蓮旅遊網",
+  "area": "花蓮市",
+  "start": "2026-12-05",
+  "end": "2027-05-30",
+  "url": "https://hualien.travel/zh-tw/event/1183",
+  "organizer": "花蓮文化創意產業園區",
+  "zh": {
+   "kind": "親子",
+   "title": "花創角色集郵巴 POP-UP 可愛能量展",
+   "when": "2026/12/5 – 2027/5/30（二～日｜10:00－18:00）",
+   "place": "花蓮文化創意產業園區 第7棟"
+  },
+  "en": {
+   "kind": "Family",
+   "title": "花創角色集郵巴 POP-UP 可愛能量展",
+   "when": "Dec 5, 2026 – May 30, 2027",
+   "place": "Hualien City, Hualien"
   }
  },
  {
