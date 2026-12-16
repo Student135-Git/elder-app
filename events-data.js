@@ -4,29 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-15";
+let EVENTS_UPDATED = "2026-12-16";
 let HL_EVENTS = [
- {
-  "id": "yanliao-east-coast-trip-2026",
-  "source": "curated",
-  "area": "壽豐鄉",
-  "start": "2026-01-01",
-  "end": "2026-12-15",
-  "url": "https://hualiennow.tw/event/yanliao-east-coast-trip-2026",
-  "organizer": "",
-  "zh": {
-   "kind": "活動",
-   "place": "花蓮遊客中心（鹽寮）",
-   "title": "2026花現東海岸小旅行",
-   "when": "2026/1/1 – 12/15"
-  },
-  "en": {
-   "kind": "Event",
-   "place": "Hualien Visitor Center (Yanliao)",
-   "title": "2026 East Coast Mini Trips",
-   "when": "Jan 1 – Dec 15, 2026"
-  }
- },
  {
   "id": "ht-960",
   "source": "花蓮旅遊網",
