@@ -4,29 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-16";
+let EVENTS_UPDATED = "2026-12-17";
 let HL_EVENTS = [
- {
-  "id": "ht-960",
-  "source": "花蓮旅遊網",
-  "area": "花蓮市",
-  "start": "2026-06-26",
-  "end": "2026-12-16",
-  "url": "https://hualien.travel/zh-tw/event/960",
-  "organizer": "花蓮縣政府民政處",
-  "zh": {
-   "kind": "節慶",
-   "title": "2026 花蓮購物節",
-   "when": "2026/6/26 – 12/16",
-   "place": "花蓮縣特約店家"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "2026 花蓮購物節",
-   "when": "Jun 26 – Dec 16, 2026",
-   "place": "Hualien City, Hualien"
-  }
- },
  {
   "id": "east-coast-hai-pai-2026",
   "source": "curated",
