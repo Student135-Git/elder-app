@@ -1,11 +1,74 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "sources": [
   "https://hualien.travel/zh-tw/events/",
   "https://cloud.culture.tw (文化部)",
   "https://hualieneventslist.netlify.app/"
  ],
  "events": [
+  {
+   "id": "ht-1181",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-19",
+   "end": "2026-12-19",
+   "url": "https://hualien.travel/zh-tw/event/1181",
+   "organizer": "花蓮縣文化局、花蓮縣政府教育處、國立東華大學",
+   "zh": {
+    "kind": "音樂",
+    "title": "2026 洄瀾藝術節《夢回心聲・唱響洄瀾》",
+    "when": "2026/12/19（14:00）",
+    "place": "花蓮縣立中正體育館"
+   },
+   "en": {
+    "kind": "Music",
+    "title": "2026 Hualien Arts Festival: Singalong Hualien",
+    "when": "Dec 19, 2026",
+    "place": "Hualien County Zhongzheng Stadium"
+   }
+  },
+  {
+   "id": "ht-1180",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-19",
+   "end": "2026-12-20",
+   "url": "https://hualien.travel/zh-tw/event/1180",
+   "organizer": "花蓮縣政府",
+   "zh": {
+    "kind": "節慶",
+    "title": "2026 森之音・美崙山森林季",
+    "when": "2026/12/19 – 12/20（12/19 11:00－19:00、12/20 11:00－18:00）",
+    "place": "花蓮美崙山大草坪（美崙山公園）"
+   },
+   "en": {
+    "kind": "Festival",
+    "title": "2026 森之音・美崙山森林季",
+    "when": "Dec 19 – Dec 20, 2026",
+    "place": "Hualien City, Hualien"
+   }
+  },
+  {
+   "id": "ht-1182",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-19",
+   "end": "2026-12-27",
+   "url": "https://hualien.travel/zh-tw/event/1182",
+   "organizer": "花蓮流行音樂AI實驗基地",
+   "zh": {
+    "kind": "節慶",
+    "title": "年末花流聖誕節",
+    "when": "2026/12/19 – 12/27",
+    "place": "花蓮文創園區第19棟"
+   },
+   "en": {
+    "kind": "Festival",
+    "title": "年末花流聖誕節",
+    "when": "Dec 19 – Dec 27, 2026",
+    "place": "Hualien City, Hualien"
+   }
+  },
   {
    "id": "east-coast-hai-pai-2026",
    "source": "curated",
@@ -109,6 +172,27 @@
     "title": "2026 Hualien Christmas City: Mountain & Sea Christmas Tour",
     "when": "Nov 29, 2026 – Jan 4, 2027",
     "place": "Townships across Hualien County"
+   }
+  },
+  {
+   "id": "ht-1179",
+   "source": "花蓮旅遊網",
+   "area": "吉安鄉",
+   "start": "2026-12-19",
+   "end": "2027-01-17",
+   "url": "https://hualien.travel/zh-tw/event/1179",
+   "organizer": "花蓮縣政府",
+   "zh": {
+    "kind": "展覽",
+    "title": "2026 洄瀾美展",
+    "when": "2026/12/19 – 2027/1/17（9:00－17:00）",
+    "place": "花蓮縣運動休閒園區A棟"
+   },
+   "en": {
+    "kind": "Exhibition",
+    "title": "2026 洄瀾美展",
+    "when": "Dec 19, 2026 – Jan 17, 2027",
+    "place": "Ji'an, Hualien"
    }
   },
   {
@@ -238,108 +322,24 @@
    }
   },
   {
-   "id": "ht-1181",
-   "source": "花蓮旅遊網",
-   "area": "花蓮市",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
-   "url": "https://hualien.travel/zh-tw/event/1181",
-   "organizer": "花蓮縣文化局、花蓮縣政府教育處、國立東華大學",
-   "zh": {
-    "kind": "音樂",
-    "title": "2026 洄瀾藝術節《夢回心聲・唱響洄瀾》",
-    "when": "2026/12/19（14:00）",
-    "place": "花蓮縣立中正體育館"
-   },
-   "en": {
-    "kind": "Music",
-    "title": "2026 Hualien Arts Festival: Singalong Hualien",
-    "when": "Dec 19, 2026",
-    "place": "Hualien County Zhongzheng Stadium"
-   }
-  },
-  {
-   "id": "moc-6b1bdaf326b3246558cc50f6",
+   "id": "moc-6b2517c926b3246558cc5170",
    "source": "文化部",
    "area": "花蓮市",
-   "start": "2026-12-19",
-   "end": "2026-12-19",
+   "start": "2026-12-26",
+   "end": "2026-12-26",
    "url": "https://www.hccc.gov.tw/",
    "organizer": "花蓮縣文化局",
    "zh": {
     "kind": "節慶",
-    "title": "2026花蓮國際石雕藝術季主題展《化生》｜專場導覽",
-    "when": "2026/12/19",
+    "title": "2026花蓮國際石雕藝術季主題展《化生》｜藝術座談《地景複調：文明、記憶與感知》",
+    "when": "2026/12/26",
     "place": "花蓮縣石雕博物館"
    },
    "en": {
     "kind": "Festival",
-    "title": "2026花蓮國際石雕藝術季主題展《化生》｜專場導覽",
-    "when": "Dec 19, 2026",
+    "title": "2026花蓮國際石雕藝術季主題展《化生》｜藝術座談《地景複調：文明、記憶與感知》",
+    "when": "Dec 26, 2026",
     "place": "Hualien City, Hualien"
-   }
-  },
-  {
-   "id": "ht-1180",
-   "source": "花蓮旅遊網",
-   "area": "花蓮市",
-   "start": "2026-12-19",
-   "end": "2026-12-20",
-   "url": "https://hualien.travel/zh-tw/event/1180",
-   "organizer": "花蓮縣政府",
-   "zh": {
-    "kind": "節慶",
-    "title": "2026 森之音・美崙山森林季",
-    "when": "2026/12/19 – 12/20（12/19 11:00－19:00、12/20 11:00－18:00）",
-    "place": "花蓮美崙山大草坪（美崙山公園）"
-   },
-   "en": {
-    "kind": "Festival",
-    "title": "2026 森之音・美崙山森林季",
-    "when": "Dec 19 – Dec 20, 2026",
-    "place": "Hualien City, Hualien"
-   }
-  },
-  {
-   "id": "ht-1182",
-   "source": "花蓮旅遊網",
-   "area": "花蓮市",
-   "start": "2026-12-19",
-   "end": "2026-12-27",
-   "url": "https://hualien.travel/zh-tw/event/1182",
-   "organizer": "花蓮流行音樂AI實驗基地",
-   "zh": {
-    "kind": "節慶",
-    "title": "年末花流聖誕節",
-    "when": "2026/12/19 – 12/27",
-    "place": "花蓮文創園區第19棟"
-   },
-   "en": {
-    "kind": "Festival",
-    "title": "年末花流聖誕節",
-    "when": "Dec 19 – Dec 27, 2026",
-    "place": "Hualien City, Hualien"
-   }
-  },
-  {
-   "id": "ht-1179",
-   "source": "花蓮旅遊網",
-   "area": "吉安鄉",
-   "start": "2026-12-19",
-   "end": "2027-01-17",
-   "url": "https://hualien.travel/zh-tw/event/1179",
-   "organizer": "花蓮縣政府",
-   "zh": {
-    "kind": "展覽",
-    "title": "2026 洄瀾美展",
-    "when": "2026/12/19 – 2027/1/17（9:00－17:00）",
-    "place": "花蓮縣運動休閒園區A棟"
-   },
-   "en": {
-    "kind": "Exhibition",
-    "title": "2026 洄瀾美展",
-    "when": "Dec 19, 2026 – Jan 17, 2027",
-    "place": "Ji'an, Hualien"
    }
   },
   {
@@ -382,6 +382,27 @@
     "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
     "when": "Dec 31, 2026 – Jan 1, 2027",
     "place": "Hualien City, Hualien"
+   }
+  },
+  {
+   "id": "ht-1186",
+   "source": "花蓮旅遊網",
+   "area": "壽豐鄉",
+   "start": "2027-03-13",
+   "end": "2027-03-13",
+   "url": "https://hualien.travel/zh-tw/event/1186",
+   "organizer": "花蓮縣體育會",
+   "zh": {
+    "kind": "運動",
+    "title": "2027 花蓮太平洋浪花半程馬拉松",
+    "when": "2027/3/13",
+    "place": "遠雄海洋公園前"
+   },
+   "en": {
+    "kind": "Sports",
+    "title": "2027 花蓮太平洋浪花半程馬拉松",
+    "when": "Mar 13, 2027",
+    "place": "Shoufeng, Hualien"
    }
   }
  ]
