@@ -28,7 +28,7 @@ Data lives in three places:
 
 | Route | Screen 中文 | Rendered by |
 |---|---|---|
-| (none) | 首頁 — six big buttons 食衣住行健樂 + red 119 | `renderHome()` app.js |
+| (none) | 首頁 — six big buttons 食衣住行育樂 + red 119 | `renderHome()` app.js |
 | `#food`, `#transport`, `#body`, `#fun`, `#medicine` | Category pages (lists of big action buttons) | `renderCategory()` app.js, buttons defined in `CATEGORIES` (app.js:12) |
 | `#food-menu` | 今日菜單 Today's meals | `renderMenu` daily.js |
 | `#food-water` | 喝水提醒 Water reminder | `renderWater` daily.js |

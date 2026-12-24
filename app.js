@@ -7,7 +7,7 @@
    ========================================================= */
 const maps = (q) => 'https://www.google.com/maps/search/' + encodeURIComponent(q);
 
-// The six home buttons, in order: 食 衣 住 行 健 樂. `icon` sits above the character.
+// The six home buttons, in order: 食 衣 住 行 育 樂. `icon` sits above the character.
 // `hidden: true` keeps a section reachable by link without a home button.
 const CATEGORIES = [
   {
@@ -16,6 +16,7 @@ const CATEGORIES = [
       { icon: '🍱', zh: '今日菜單', en: "Today's meals", href: '#food-menu' },
       { icon: '🍜', zh: '附近餐廳', en: 'Nearby restaurants', href: maps('餐廳') },
       { icon: '💧', zh: '喝水提醒', en: 'Drink-water reminder', href: '#food-water' },
+      { icon: '💊', zh: '醫藥', en: 'Medicine', href: '#medicine' },
     ],
   },
   // 衣 stands for daily-use things here: it opens the 日用品 shop directly.
@@ -32,23 +33,21 @@ const CATEGORIES = [
     ],
   },
   {
-    id: 'body', char: '健', icon: '📖', zh: '健', en: 'Health / Learning',
+    id: 'body', char: '育', icon: '📖', zh: '育', en: 'Education',
     items: [
-      { icon: '🤸', zh: '每日伸展', en: 'Daily stretching', href: '#fun-exercise' },
-      { icon: '🚶', zh: '散步紀錄', en: 'Walking log', href: '#body-walk' },
+      { icon: '🪷', zh: '每日智慧語', en: 'Daily wise words', href: '#fun-wise' },
       { icon: '📚', zh: '健康知識', en: 'Health tips', href: '#body-tips' },
-      { icon: '💊', zh: '醫藥', en: 'Medicine', href: '#medicine' },
+      { icon: '🧩', zh: '動腦遊戲', en: 'Brain games', href: '#fun-games' },
     ],
   },
   {
     id: 'fun', char: '樂', icon: '🎵', zh: '樂', en: 'Fun',
     items: [
       { icon: '🎪', zh: '花蓮活動', en: 'Hualien events', href: '#fun-events' },
-      { icon: '🪷', zh: '每日智慧語', en: 'Daily wise words', href: '#fun-wise' },
-      { icon: '🌿', zh: '健康運動', en: 'Healthy exercise', href: '#fun-exercise' },
+      { icon: '🤸', zh: '每日伸展', en: 'Daily stretching', href: '#fun-exercise' },
       { icon: '💃', zh: '有氧舞蹈', en: 'Aerobic dance', href: '#fun-dance' },
       { icon: '🎵', zh: '聽音樂', en: 'Music', href: '#fun-music' },
-      { icon: '🧩', zh: '動腦遊戲', en: 'Brain games', href: '#fun-games' },
+      { icon: '🚶', zh: '散步紀錄', en: 'Walking log', href: '#body-walk' },
     ],
   },
   {

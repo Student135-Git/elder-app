@@ -10,7 +10,7 @@ flowchart TD
     A["index.html<br>(the only page, loads all scripts)"] --> B["app.js<br>renderView() reads the URL hash"]
     B --> C{"#shop · #food-menu · #home · …"}
     C --> D["Render functions in page files<br>daily.js · live.js · events.js · ride.js<br>wisdom.js · fun.js · notify.js · account.js"]
-    D --> E["Big-button screens<br>食 衣 住 行 健 樂 + 119"]
+    D --> E["Big-button screens<br>食 衣 住 行 育 樂 + 119"]
     E --> F["🔊 zh-TW voice · A+ text size · dark mode<br>back button · toast messages"]
 ```
 
