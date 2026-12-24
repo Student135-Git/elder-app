@@ -21,8 +21,8 @@ Motion: pages slide and fade between screens (direction follows forward / back),
 
 ### Home screen and 住 (`live.js`)
 
-- **Home:** six buttons in order — 食 🍴, 衣 👕, 住 🏠, 行 🚗, 育 📖, 樂 🎵 (icon above the name) — and one red **119** button at the bottom that opens the phone dialler with 119 filled in. Everything fits one phone screen. Edit `CATEGORIES` in `app.js`.
-- **衣 means daily-use things:** its button is labelled 日用品 and opens the shop directly. 醫藥 is under 育 (`hidden: true` keeps a section without a home button).
+- **Home:** six buttons in order — 食 🍴, 衣 👕, 住 🏠, 行 🚗, 健 📖, 樂 🎵 (icon above the name, labelled with just the single character) — and one red **119** button at the bottom that opens the phone dialler with 119 filled in. Everything fits one phone screen. Edit `CATEGORIES` in `app.js`.
+- **衣 means daily-use things:** it opens the shop directly. 醫藥 is under 健 (`hidden: true` keeps a section without a home button).
 - **住 (`live.js`)** has two groups:
   - **打掃和陪伴散步 (Cleaning and a walk together):** the elder must sign in first (account database when connected, otherwise this phone). Cleaning 14:30–16:30; walk 06:00–07:00 or 15:00–16:00.
   - **租輔具 (Rent assistive devices):** five devices (助行器, 帶輪助行器, 高腳折疊椅, 單腳拐杖, 四腳拐杖); no sign-in; delivery 10:00–11:00.

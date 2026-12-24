@@ -56,7 +56,7 @@ const getBookings = () => { const b = store.get('bookings', []); return Array.is
 
 function renderLive() {
   vinit(); purgeExpired();
-  setHeader('居家', true, 'cat', 'home');
+  setHeader('住', true, 'cat', 'home');
   app.className = '';
   const u = me();
   const row = (icon, zh, en, sub, href, extra = '') => `
@@ -68,7 +68,7 @@ function renderLive() {
   const ids = getBookings();
   const booked = getJobs().filter((j) => ids.includes(j.id)).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
   app.innerHTML = `
-    ${pageHead('住', '居家', 'Live / Reside')}
+    ${pageHead('住', '住', 'Live / Reside')}
     <div class="vwrap live-account">
       ${u
         ? `<div class="vrow"><p class="vhi">👤 ${esc(u.name)}</p><button type="button" class="btn-ghost sm" data-v="signout">${B('登出', 'Sign out')}</button></div>`

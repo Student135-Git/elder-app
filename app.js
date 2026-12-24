@@ -7,11 +7,11 @@
    ========================================================= */
 const maps = (q) => 'https://www.google.com/maps/search/' + encodeURIComponent(q);
 
-// The six home buttons, in order: 食 衣 住 行 育 樂. `icon` sits above the character.
+// The six home buttons, in order: 食 衣 住 行 健 樂. `icon` sits above the character.
 // `hidden: true` keeps a section reachable by link without a home button.
 const CATEGORIES = [
   {
-    id: 'food', char: '食', icon: '🍴', zh: '飲食', en: 'Food',
+    id: 'food', char: '食', icon: '🍴', zh: '食', en: 'Food',
     items: [
       { icon: '🍱', zh: '今日菜單', en: "Today's meals", href: '#food-menu' },
       { icon: '🍜', zh: '附近餐廳', en: 'Nearby restaurants', href: maps('餐廳') },
@@ -19,11 +19,11 @@ const CATEGORIES = [
     ],
   },
   // 衣 stands for daily-use things here: it opens the 日用品 shop directly.
-  { id: 'clothes', char: '衣', icon: '👕', zh: '日用品', en: 'Daily supplies', href: '#shop' },
+  { id: 'clothes', char: '衣', icon: '👕', zh: '衣', en: 'Daily supplies', href: '#shop' },
   // 住 has its own page (live.js): 打掃, 租輔具, 陪伴散步, 煮菜.
-  { id: 'home', char: '住', icon: '🏠', zh: '居家', en: 'Live / Reside' },
+  { id: 'home', char: '住', icon: '🏠', zh: '住', en: 'Live / Reside' },
   {
-    id: 'transport', char: '行', icon: '🚗', zh: '交通', en: 'Transportation',
+    id: 'transport', char: '行', icon: '🚗', zh: '行', en: 'Transportation',
     items: [
       { icon: '🚖', zh: '預約交通', en: 'Book a ride', href: '#go-ride' },
       { icon: '🚕', zh: '附近計程車', en: 'Taxis nearby', href: maps('計程車') },
@@ -32,7 +32,7 @@ const CATEGORIES = [
     ],
   },
   {
-    id: 'body', char: '育', icon: '📖', zh: '健身與學習', en: 'Body / Education',
+    id: 'body', char: '健', icon: '📖', zh: '健', en: 'Health / Learning',
     items: [
       { icon: '🤸', zh: '每日伸展', en: 'Daily stretching', href: '#fun-exercise' },
       { icon: '🚶', zh: '散步紀錄', en: 'Walking log', href: '#body-walk' },
@@ -41,7 +41,7 @@ const CATEGORIES = [
     ],
   },
   {
-    id: 'fun', char: '樂', icon: '🎵', zh: '娛樂', en: 'Entertainment',
+    id: 'fun', char: '樂', icon: '🎵', zh: '樂', en: 'Fun',
     items: [
       { icon: '🎪', zh: '花蓮活動', en: 'Hualien events', href: '#fun-events' },
       { icon: '🪷', zh: '每日智慧語', en: 'Daily wise words', href: '#fun-wise' },
@@ -239,7 +239,7 @@ function setHeader(title, showBack, view, colorId) {
 function pageHead(mark, zh, en) {
   return `<header class="page-head">
     <span class="head-mark" aria-hidden="true">${mark}</span>
-    <div aria-hidden="true"><p class="head-zh">${zh}</p><p class="head-en" lang="en">${en}</p></div>
+    <div aria-hidden="true">${mark === zh ? '' : `<p class="head-zh">${zh}</p>`}<p class="head-en" lang="en">${en}</p></div>
   </header>`;
 }
 
