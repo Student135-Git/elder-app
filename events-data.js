@@ -4,7 +4,7 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-24";
+let EVENTS_UPDATED = "2026-12-25";
 let HL_EVENTS = [
  {
   "id": "ht-1182",
@@ -307,7 +307,7 @@ let HL_EVENTS = [
   "start": "2026-12-26",
   "end": "2026-12-26",
   "url": "https://hualien.travel/zh-tw/event/1121",
-  "organizer": "農村發展及水土保持署",
+  "organizer": "農業部農村發展及水土保持署花蓮分署",
   "zh": {
    "kind": "節慶",
    "title": "山海農村派對｜農村集章・漫遊花蓮",
