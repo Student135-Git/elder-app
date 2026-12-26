@@ -4,8 +4,29 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-25";
+let EVENTS_UPDATED = "2026-12-26";
 let HL_EVENTS = [
+ {
+  "id": "ht-1121",
+  "source": "花蓮旅遊網",
+  "area": "光復鄉",
+  "start": "2026-12-26",
+  "end": "2026-12-26",
+  "url": "https://hualien.travel/zh-tw/event/1121",
+  "organizer": "農業部農村發展及水土保持署花蓮分署",
+  "zh": {
+   "kind": "節慶",
+   "title": "山海農村派對｜農村集章・漫遊花蓮",
+   "when": "2026/12/26",
+   "place": "大農大富平地森林園區"
+  },
+  "en": {
+   "kind": "Festival",
+   "title": "山海農村派對｜農村集章・漫遊花蓮",
+   "when": "Dec 26, 2026",
+   "place": "Guangfu, Hualien"
+  }
+ },
  {
   "id": "ht-1182",
   "source": "花蓮旅遊網",
@@ -277,48 +298,6 @@ let HL_EVENTS = [
    "title": "花創角色集郵巴 POP-UP 可愛能量展",
    "when": "Dec 5, 2026 – May 30, 2027",
    "place": "Hualien City, Hualien"
-  }
- },
- {
-  "id": "moc-6b2517c926b3246558cc5170",
-  "source": "文化部",
-  "area": "花蓮市",
-  "start": "2026-12-26",
-  "end": "2026-12-26",
-  "url": "https://www.hccc.gov.tw/",
-  "organizer": "花蓮縣文化局",
-  "zh": {
-   "kind": "節慶",
-   "title": "2026花蓮國際石雕藝術季主題展《化生》｜藝術座談《地景複調：文明、記憶與感知》",
-   "when": "2026/12/26",
-   "place": "花蓮縣石雕博物館"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "2026花蓮國際石雕藝術季主題展《化生》｜藝術座談《地景複調：文明、記憶與感知》",
-   "when": "Dec 26, 2026",
-   "place": "Hualien City, Hualien"
-  }
- },
- {
-  "id": "ht-1121",
-  "source": "花蓮旅遊網",
-  "area": "光復鄉",
-  "start": "2026-12-26",
-  "end": "2026-12-26",
-  "url": "https://hualien.travel/zh-tw/event/1121",
-  "organizer": "農業部農村發展及水土保持署花蓮分署",
-  "zh": {
-   "kind": "節慶",
-   "title": "山海農村派對｜農村集章・漫遊花蓮",
-   "when": "2026/12/26",
-   "place": "大農大富平地森林園區"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "山海農村派對｜農村集章・漫遊花蓮",
-   "when": "Dec 26, 2026",
-   "place": "Guangfu, Hualien"
   }
  },
  {
