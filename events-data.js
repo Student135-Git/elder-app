@@ -4,29 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2026-12-26";
+let EVENTS_UPDATED = "2026-12-27";
 let HL_EVENTS = [
- {
-  "id": "ht-1121",
-  "source": "花蓮旅遊網",
-  "area": "光復鄉",
-  "start": "2026-12-26",
-  "end": "2026-12-26",
-  "url": "https://hualien.travel/zh-tw/event/1121",
-  "organizer": "農業部農村發展及水土保持署花蓮分署",
-  "zh": {
-   "kind": "節慶",
-   "title": "山海農村派對｜農村集章・漫遊花蓮",
-   "when": "2026/12/26",
-   "place": "大農大富平地森林園區"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "山海農村派對｜農村集章・漫遊花蓮",
-   "when": "Dec 26, 2026",
-   "place": "Guangfu, Hualien"
-  }
- },
  {
   "id": "ht-1182",
   "source": "花蓮旅遊網",
@@ -67,48 +46,6 @@ let HL_EVENTS = [
    "place": "East coast tribes (Shuilian, Hualien to Dulan, Taitung)",
    "title": "2026 Yi-Lie! Hai-Pai Coastal Living",
    "when": "Jan 1 – Dec 31, 2026"
-  }
- },
- {
-  "id": "moc-6aa6541f26b324165c32e3d0",
-  "source": "文化部",
-  "area": "花蓮市",
-  "start": "2026-09-13",
-  "end": "2026-12-31",
-  "url": "https://www.hccc.gov.tw/",
-  "organizer": "花蓮縣文化局",
-  "zh": {
-   "kind": "節慶",
-   "title": "2026太平洋左岸藝術季",
-   "when": "2026/9/13 – 12/31",
-   "place": "花蓮市"
-  },
-  "en": {
-   "kind": "Festival",
-   "title": "2026太平洋左岸藝術季",
-   "when": "Sep 13 – Dec 31, 2026",
-   "place": "Hualien City, Hualien"
-  }
- },
- {
-  "id": "moc-69ba56f426b3242a48a9dc4d",
-  "source": "文化部",
-  "area": "花蓮市",
-  "start": "2026-03-14",
-  "end": "2026-12-31",
-  "url": "https://www.facebook.com/share/p/1BhThkzGAU/",
-  "organizer": "花蓮縣文化局",
-  "zh": {
-   "kind": "展覽",
-   "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
-   "when": "2026/3/14 – 12/31",
-   "place": "花蓮縣十三鄉鎮圖書館"
-  },
-  "en": {
-   "kind": "Exhibition",
-   "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
-   "when": "Mar 14 – Dec 31, 2026",
-   "place": "Hualien City, Hualien"
   }
  },
  {
@@ -175,87 +112,45 @@ let HL_EVENTS = [
   }
  },
  {
-  "id": "moc-6aeaf13f26b3245efc753784",
-  "source": "文化部",
+  "id": "stone-poetics-exhibit-2026",
+  "source": "curated",
   "area": "花蓮市",
   "start": "2026-10-31",
   "end": "2027-01-24",
-  "url": "https://www.hccc.gov.tw/",
-  "organizer": "花蓮縣文化局",
+  "url": "https://hualiennow.tw/event/stone-poetics-exhibit-2026",
+  "organizer": "",
   "zh": {
    "kind": "展覽",
-   "title": "「青年石雕創作營成果展」2026花蓮國際石雕藝術季",
-   "when": "2026/10/31 – 2027/1/24",
-   "place": "花蓮美術館C展廳"
+   "place": "花蓮美術館A B D展廳",
+   "title": "「石的詩意：地底、表層與回聲」2026花蓮國際石雕藝術季",
+   "when": "2026/10/31 – 2027/1/24"
   },
   "en": {
    "kind": "Exhibition",
-   "title": "「青年石雕創作營成果展」2026花蓮國際石雕藝術季",
-   "when": "Oct 31, 2026 – Jan 24, 2027",
-   "place": "Hualien City, Hualien"
-  }
- },
- {
-  "id": "moc-6ae1b49026b3245efc753733",
-  "source": "文化部",
-  "area": "花蓮市",
-  "start": "2026-10-31",
-  "end": "2027-01-24",
-  "url": "https://forms.gle/fmxDLs8X6L6JSKtU6",
-  "organizer": "花蓮縣文化局",
-  "zh": {
-   "kind": "展覽",
-   "title": "「石的詩意：地底、表層與回聲」2026花蓮國際石雕藝術季藝術洄家",
-   "when": "2026/10/31 – 2027/1/24",
-   "place": "花蓮美術館A B D展廳"
-  },
-  "en": {
-   "kind": "Exhibition",
+   "place": "Hualien Art Museum, Halls A, B & D",
    "title": "The Poetics of Stone: Underground, Surface and Echo",
-   "when": "Oct 31, 2026 – Jan 24, 2027",
-   "place": "Hualien Art Museum, Halls A, B & D"
+   "when": "Oct 31, 2026 – Jan 24, 2027"
   }
  },
  {
-  "id": "moc-6aeaf13f26b3245efc753785",
-  "source": "文化部",
+  "id": "stone-sculpture-exhibit-co-becoming-2026",
+  "source": "curated",
   "area": "花蓮市",
   "start": "2026-10-31",
   "end": "2027-01-24",
-  "url": "https://www.hccc.gov.tw/",
-  "organizer": "花蓮縣文化局",
+  "url": "https://hualiennow.tw/event/stone-sculpture-exhibit-co-becoming-2026",
+  "organizer": "",
   "zh": {
    "kind": "展覽",
-   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
-   "when": "2026/10/31 – 2027/1/24",
-   "place": "花蓮縣石雕博物館(第二企劃室)"
-  },
-  "en": {
-   "kind": "Exhibition",
-   "title": "2026花蓮國際石雕藝術季文件展《拾憶石憶》",
-   "when": "Oct 31, 2026 – Jan 24, 2027",
-   "place": "Hualien City, Hualien"
-  }
- },
- {
-  "id": "moc-6aeaf13f26b3245efc753786",
-  "source": "文化部",
-  "area": "花蓮市",
-  "start": "2026-10-31",
-  "end": "2027-01-24",
-  "url": "https://www.hccc.gov.tw/",
-  "organizer": "花蓮縣文化局",
-  "zh": {
-   "kind": "展覽",
+   "place": "花蓮縣石雕博物館",
    "title": "2026花蓮國際石雕藝術季主題特展《化生 Co-Becoming》",
-   "when": "2026/10/31 – 2027/1/24",
-   "place": "花蓮縣石雕博物館(大廳、第一企劃室)"
+   "when": "2026/10/31 – 2027/1/24"
   },
   "en": {
    "kind": "Exhibition",
+   "place": "Hualien Stone Sculpture Museum",
    "title": "Stone Sculpture Festival Theme Exhibition: Co-Becoming",
-   "when": "Oct 31, 2026 – Jan 24, 2027",
-   "place": "Hualien Stone Sculpture Museum"
+   "when": "Oct 31, 2026 – Jan 24, 2027"
   }
  },
  {
