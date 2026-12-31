@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-31",
  "sources": [
   "https://hualien.travel/zh-tw/events/",
   "https://cloud.culture.tw (文化部)",
@@ -28,48 +28,6 @@
    }
   },
   {
-   "id": "moc-6aa6541f26b324165c32e3d0",
-   "source": "文化部",
-   "area": "花蓮市",
-   "start": "2026-09-13",
-   "end": "2026-12-31",
-   "url": "https://www.hccc.gov.tw/",
-   "organizer": "花蓮縣文化局",
-   "zh": {
-    "kind": "節慶",
-    "title": "2026太平洋左岸藝術季",
-    "when": "2026/9/13 – 12/31",
-    "place": "花蓮市"
-   },
-   "en": {
-    "kind": "Festival",
-    "title": "2026太平洋左岸藝術季",
-    "when": "Sep 13 – Dec 31, 2026",
-    "place": "Hualien City, Hualien"
-   }
-  },
-  {
-   "id": "moc-69ba56f426b3242a48a9dc4d",
-   "source": "文化部",
-   "area": "花蓮市",
-   "start": "2026-03-14",
-   "end": "2026-12-31",
-   "url": "https://www.facebook.com/share/p/1BhThkzGAU/",
-   "organizer": "花蓮縣文化局",
-   "zh": {
-    "kind": "展覽",
-    "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
-    "when": "2026/3/14 – 12/31",
-    "place": "花蓮縣十三鄉鎮圖書館"
-   },
-   "en": {
-    "kind": "Exhibition",
-    "title": "花蓮的野性讀本- 巡迴書展暨講座計畫",
-    "when": "Mar 14 – Dec 31, 2026",
-    "place": "Hualien City, Hualien"
-   }
-  },
-  {
    "id": "ht-16",
    "source": "花蓮旅遊網",
    "area": null,
@@ -88,6 +46,27 @@
     "title": "花蓮森呼吸．給自己一段看海的假期",
     "when": "May 5 – Dec 31, 2026",
     "place": "Hualien"
+   }
+  },
+  {
+   "id": "ht-1177",
+   "source": "花蓮旅遊網",
+   "area": "花蓮市",
+   "start": "2026-12-31",
+   "end": "2027-01-01",
+   "url": "https://hualien.travel/zh-tw/event/1177",
+   "organizer": "花蓮縣政府",
+   "zh": {
+    "kind": "音樂",
+    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
+    "when": "2026/12/31 – 2027/1/1（19:00－00:30）",
+    "place": "東大門廣場"
+   },
+   "en": {
+    "kind": "Music",
+    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
+    "when": "Dec 31, 2026 – Jan 1, 2027",
+    "place": "Hualien City, Hualien"
    }
   },
   {
@@ -255,27 +234,6 @@
     "kind": "Family",
     "title": "花創角色集郵巴 POP-UP 可愛能量展",
     "when": "Dec 5, 2026 – May 30, 2027",
-    "place": "Hualien City, Hualien"
-   }
-  },
-  {
-   "id": "ht-1177",
-   "source": "花蓮旅遊網",
-   "area": "花蓮市",
-   "start": "2026-12-31",
-   "end": "2027-01-01",
-   "url": "https://hualien.travel/zh-tw/event/1177",
-   "organizer": "花蓮縣政府",
-   "zh": {
-    "kind": "音樂",
-    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
-    "when": "2026/12/31 – 2027/1/1（19:00－00:30）",
-    "place": "東大門廣場"
-   },
-   "en": {
-    "kind": "Music",
-    "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
-    "when": "Dec 31, 2026 – Jan 1, 2027",
     "place": "Hualien City, Hualien"
    }
   },
