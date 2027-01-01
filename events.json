@@ -1,53 +1,11 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "sources": [
   "https://hualien.travel/zh-tw/events/",
   "https://cloud.culture.tw (文化部)",
   "https://hualieneventslist.netlify.app/"
  ],
  "events": [
-  {
-   "id": "east-coast-hai-pai-2026",
-   "source": "curated",
-   "area": "豐濱鄉",
-   "start": "2026-01-01",
-   "end": "2026-12-31",
-   "url": "https://hualiennow.tw/event/east-coast-hai-pai-2026",
-   "organizer": "",
-   "zh": {
-    "kind": "活動",
-    "place": "東海岸部落（北起花蓮水璉，南迄台東都蘭）",
-    "title": "2026 一烈！海派過生活",
-    "when": "2026/1/1 – 12/31"
-   },
-   "en": {
-    "kind": "Event",
-    "place": "East coast tribes (Shuilian, Hualien to Dulan, Taitung)",
-    "title": "2026 Yi-Lie! Hai-Pai Coastal Living",
-    "when": "Jan 1 – Dec 31, 2026"
-   }
-  },
-  {
-   "id": "ht-16",
-   "source": "花蓮旅遊網",
-   "area": null,
-   "start": "2026-05-05",
-   "end": "2026-12-31",
-   "url": "https://hualien.travel/zh-tw/event/16",
-   "organizer": "花蓮縣政府",
-   "zh": {
-    "kind": "工作坊",
-    "title": "花蓮森呼吸．給自己一段看海的假期",
-    "when": "2026/5/5 – 12/31",
-    "place": "花蓮縣"
-   },
-   "en": {
-    "kind": "Workshop",
-    "title": "花蓮森呼吸．給自己一段看海的假期",
-    "when": "May 5 – Dec 31, 2026",
-    "place": "Hualien"
-   }
-  },
   {
    "id": "ht-1177",
    "source": "花蓮旅遊網",
