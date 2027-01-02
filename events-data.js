@@ -4,29 +4,8 @@
    The daily list comes from scripts/update-events.mjs (hualien.travel, 文化部 open data,
    and the bilingual list copied from hualieneventslist.netlify.app). Refresh this copy
    with: node scripts/update-events.mjs && node scripts/build-fallback.mjs */
-let EVENTS_UPDATED = "2027-01-01";
+let EVENTS_UPDATED = "2027-01-02";
 let HL_EVENTS = [
- {
-  "id": "ht-1177",
-  "source": "花蓮旅遊網",
-  "area": "花蓮市",
-  "start": "2026-12-31",
-  "end": "2027-01-01",
-  "url": "https://hualien.travel/zh-tw/event/1177",
-  "organizer": "花蓮縣政府",
-  "zh": {
-   "kind": "音樂",
-   "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
-   "when": "2026/12/31 – 2027/1/1（19:00－00:30）",
-   "place": "東大門廣場"
-  },
-  "en": {
-   "kind": "Music",
-   "title": "2026-2027 花蓮太平洋觀光節跨年演唱會",
-   "when": "Dec 31, 2026 – Jan 1, 2027",
-   "place": "Hualien City, Hualien"
-  }
- },
  {
   "id": "ht-1120",
   "source": "花蓮旅遊網",
